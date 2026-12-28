@@ -1,0 +1,3253 @@
+<!DOCTYPE html>
+<html lang="uk" translate="no" class="notranslate">
+<head>
+    <meta charset="UTF-8">
+    <meta name="google" content="notranslate">
+    <meta name="robots" content="notranslate">
+    <meta http-equiv="Content-Language" content="uk, en">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8U5_Books</title>
+    <style>
+        :root {
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-soft: #dbeafe;
+    --primary-tint: #eff6ff;
+    --accent-soft: #ede9fe;
+    --bg: #f1f5f9;
+    --bg-image: url("pictures/background.png"); /* Шлях до фонового малюнка теми */
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --border: #cbd5e1;
+    --correct-bg: #dcfce7;
+    --correct-border: #16a34a;
+    --wrong-bg: #fee2e2;
+    --wrong-border: #dc2626;
+
+}
+
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: var(--bg);
+    background-image: var(--bg-image);
+    background-size: cover;          /* Розтягує малюнок на весь екран без спотворення пропорцій */
+    background-position: center;     /* Центрує зображення */
+    background-repeat: no-repeat;    /* Забороняє дублювання плиткою */
+    background-attachment: fixed;    /* Фіксує фон: картки плавно прокручуються поверх нього */
+    color: var(--text);
+    margin: 0;
+    padding: 15px;
+    line-height: 1.6;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
+    /* решта ваших стилів для body без змін */
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 15px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        /* Шапка учня */
+        .student-header {
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(4px);
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            margin-bottom: 20px;
+            border-top: 5px solid var(--primary);
+        }
+        .student-header h1 {
+            margin: 0 0 15px 0;
+            font-size: 1.4rem;
+            color: var(--primary);
+        }
+        .student-inputs {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .student-inputs input {
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        #studentName { flex: 2; min-width: 220px; }
+        #studentClass { flex: 1; min-width: 110px; }
+
+        /* Спільні стилі для блоків */
+        .card {
+              background: rgba(255, 255, 255, 0.90);
+             backdrop-filter: blur(4px);
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            margin-bottom: 25px;
+        }
+        .card h2 {
+            margin-top: 0;
+            font-size: 1.2rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+            color: #0f172a;
+        }
+        .task-instruction {
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 15px;
+        }
+        .lesson-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 10px 0 15px 0;
+            display: block;
+        }
+
+        /* Блок нової лексики */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 12px;
+        }
+        .vocab-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 10px 14px;
+            border-radius: 8px;
+        }
+        .vocab-word { font-weight: 700; color: #0f172a; display: block; }
+        .vocab-trans { font-size: 0.9rem; color: #64748b; }
+        .audio-btn {
+    background: var(--primary-soft);
+    color: var(--primary);
+    /* решта без змін */
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+            flex-shrink: 0;
+        }
+        .audio-btn:hover { background: var(--primary); color: #fff; }
+
+        /* Поля вправ */
+        .question-list { padding-left: 20px; }
+        .question-list li { margin-bottom: 14px; }
+
+        input.gap-input, select.gap-select {
+            padding: 5px 10px;
+            font-size: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            background: #fff;
+            outline: none;
+            transition: 0.2s;
+        }
+        input.gap-input:focus, select.gap-select:focus {
+            border-color: var(--primary);
+        }
+
+        /* Узгодження (Matching) */
+        .match-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 8px 0;
+            border-bottom: 1px dashed #e2e8f0;
+            flex-wrap: wrap;
+        }
+        .match-left { flex: 1; min-width: 200px; font-weight: 500; }
+        .match-right { flex: 1; min-width: 200px; }
+        .match-right select { width: 100%; }
+
+        /* Підсвітка перевірки */
+        .is-correct {
+            background-color: var(--correct-bg) !important;
+            border-color: var(--correct-border) !important;
+            color: #14532d;
+        }
+        .is-wrong {
+            background-color: var(--wrong-bg) !important;
+            border-color: var(--wrong-border) !important;
+            color: #7f1d1d;
+        }
+
+        /* Кнопки перевірки та статус */
+        .exercise-footer {
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .check-btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .check-btn:hover { background: var(--primary-hover); }
+        .check-btn:disabled { background: #94a3b8; cursor: not-allowed; }
+        .result-badge {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        /* Заборона виділення тексту на сторінці */
+body {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+/* Дозволяємо роботу з полями введення та списками */
+input, select, textarea {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+}
+/* Групи нової лексики */
+.vocab-group {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 18px;
+}
+
+.vocab-group-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+}
+
+.vocab-group-title {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 1.05rem;
+}
+
+.group-audio-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: 0.2s;
+}
+
+.group-audio-btn:hover {
+    background: var(--primary-hover);
+}
+
+.vocab-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 8px 16px;
+}
+
+.vocab-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: #ffffff;
+    border: 1px solid #f1f5f9;
+}
+
+.vocab-en {
+    font-weight: 700;
+    color: #0f172a;
+    cursor: pointer;
+    border-bottom: 1px dotted #94a3b8;
+}
+
+.vocab-en:hover {
+    color: var(--primary);
+}
+
+.vocab-ua {
+    color: #475569;
+    font-size: 0.95rem;
+}
+/* Блокування основних вправ до проходження кваліфікаційного тесту */
+.locked-exercises {
+    position: relative;
+    opacity: 0.45;
+    pointer-events: none;
+    user-select: none;
+    filter: grayscale(40%);
+    transition: all 0.4s ease;
+}
+
+.lock-banner {
+    background: #fef3c7;
+    border: 2px solid #f59e0b;
+    color: #92400e;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.qual-test-card {
+    border-left: 6px solid #f59e0b;
+}
+
+.hint-verb {
+    color: var(--primary);
+    font-weight: 700;
+}
+ /* Вмикаємо відстеження ширини самого блоку з діалогом */
+.dialogue-card {
+    container-type: inline-size;
+}
+
+/* Сцена з ілюстраціями по боках та інструкцією по центру */
+.dialogue-scene {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    background: linear-gradient(135deg, var(--primary-soft) 0%, #f8fafc 50%, var(--accent-soft) 100%);
+    /* решта без змін */
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 15px 15px 0 15px;
+    margin-bottom: 18px;
+    overflow: hidden;
+    gap: 15px;
+}
+
+.scene-left, .scene-right {
+    display: flex;
+    align-items: flex-end;
+    flex-shrink: 0;
+}
+
+.scene-left img, .scene-right img {
+    max-height: 185px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* Центральний блок для інструкції */
+.scene-center {
+    flex: 1;
+    min-width: 190px; /* Якщо місця між картинками менше ніж 190px — інструкція піде вгору */
+    align-self: center;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.88);
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(203, 213, 225, 0.8);
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+    color: #334155;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* Коли ширина блоку стає меншою за 640px (між малюнками тісно) — інструкція переноситься вгору */
+@container (max-width: 640px) {
+    .dialogue-scene {
+        flex-wrap: wrap;
+        padding: 12px 10px 0 10px;
+        gap: 8px;
+    }
+    .scene-center {
+        order: -1; /* Переміщує інструкцію на перше місце (над малюнками) */
+        flex-basis: 100%;
+        margin-bottom: 8px;
+        padding: 10px 12px;
+        font-size: 0.9rem;
+    }
+    .scene-left, .scene-right {
+        max-width: 48%;
+    }
+    .scene-left img, .scene-right img {
+        max-height: 130px;
+    }
+}
+/* Оформлення реплік діалогу та кнопок спікерів */
+.dialogue-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.dialogue-line.reporter-line {
+    border-left-color: var(--primary);
+    background: var(--primary-tint);
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #94a3b8;
+    padding: 12px 15px;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+}
+
+.dialogue-line.reporter-line {
+    border-left-color: #2563eb;
+    background: #eff6ff;
+}
+
+.dialogue-line.teen-line {
+    border-left-color: #10b981;
+}
+
+/* Підсвічування репліки під час озвучення */
+.dialogue-line.speaking-now {
+    background: #fef9c3;
+    border-color: #eab308;
+    box-shadow: 0 2px 8px rgba(234, 179, 8, 0.25);
+}
+
+/* Кнопки спікерів у стилі кнопок нової лексики */
+.speaker-btn {
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: 0.2s;
+    vertical-align: middle;
+}
+
+.speaker-btn:hover {
+    background: var(--primary-hover);
+}
+/* Компактні та адаптивні поля вправ */
+input.gap-input {
+    width: auto;
+    min-width: 75px;
+    max-width: 100%;
+    padding: 4px 8px;
+}
+
+/* Для коротких дієслів у тесті допуску (am, is, was, did) */
+#qualTestBlock input.gap-input {
+    width: 75px;
+    text-align: center;
+}
+
+select.gap-select {
+    width: auto;
+    max-width: 100%;
+    padding: 4px 8px;
+}
+
+/* Спеціальна адаптація для вузьких екранів смартфонів */
+@media (max-width: 520px) {
+    .question-list {
+        padding-left: 18px;
+    }
+    input.gap-input, select.gap-select {
+        font-size: 0.95rem;
+        padding: 4px 6px;
+        max-width: 100%; /* Гарантує, що список не вилізе за правий край екрана */
+    }
+    #qualTestBlock input.gap-input {
+        width: 65px;
+    }
+}
+/* Інтерактивний слайдер професій */
+.jobs-slider-box {
+    background: linear-gradient(135deg, #f8fafc 0%, var(--primary-tint) 100%);
+    /* решта без змін */
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.job-counter {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 10px;
+}
+
+.job-slide-img {
+    max-width: 100%;
+    max-height: 280px;
+    border-radius: 10px;
+    margin: 0 auto 15px auto;
+    display: block;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.job-title-en {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 5px 0;
+}
+
+.job-title-ua {
+    font-size: 1.15rem;
+    color: #475569;
+    margin-bottom: 18px;
+}
+
+.slider-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.nav-slide-btn {
+    background: #ffffff;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.nav-slide-btn:hover {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+/* Згортаний повний список професій для повторення */
+details.jobs-all-list {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 12px 15px;
+}
+
+details.jobs-all-list summary {
+    font-weight: 700;
+    color: var(--primary);
+    cursor: pointer;
+    user-select: none;
+}
+
+details.jobs-all-list .vocab-list {
+    margin-top: 12px;
+}
+/* Банер якостей (Job Qualities) */
+.qualities-banner {
+    background: linear-gradient(135deg, var(--primary-tint) 0%, var(--accent-soft) 100%);
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.qualities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 8px;
+}
+
+.quality-chip {
+    background: #ffffff;
+    border: 1px solid var(--primary-soft);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.92rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+}
+
+/* Поля для перекладу цілих речень */
+input.sentence-input {
+    width: 100%;
+    max-width: 550px;
+    margin-top: 6px;
+    display: block;
+}
+
+.example-box {
+    background: #fefce8;
+    border-left: 4px solid #eab308;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+}
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- 1. ШАПКА УЧНЯ -->
+    <div class="student-header">
+        <h1>Unit 5. Do you need a book?</h1>
+        <div class="student-inputs">
+            <input type="text" id="studentPass" placeholder="🔑 Пароль (4 символи)" maxlength="6" autocomplete="off" style="flex: 1; min-width: 150px;">
+            <input type="text" id="studentName" placeholder="Прізвище та ім'я (якщо без пароля)" autocomplete="off">
+            <input type="hidden" id="studentClass" value="">
+        </div>
+        <div id="authStatus" style="margin-top: 8px; font-size: 0.9rem; font-weight: 600; color: #64748b;">
+            Введи свій пароль для автоматичного заповнення або впиши прізвище та ім'я вручну.
+        </div>
+    </div>
+
+       <!-- 2. КВАЛІФІКАЦІЙНИЙ ТЕСТ -->
+    <div class="card qual-test-card" id="qualTestBlock">
+        <h2>🔑 Допуск до вправ: ти маєш знати базові дієслова (to be, to have, to do)</h2>
+        <p class="task-instruction">
+            Впиши правильну форму дієслова в дужках у <b>Present Simple</b> (теперішній час) або <b>Past Simple</b> (минулий час). 
+            Щоб відкрити доступ до вправ теми, потрібно правильно заповнити <b>усі 12 речень</b>.
+        </p>
+
+        <ol class="question-list">
+            <!-- Сюди скрипт buildRandomQualTest() сам вставить 12 речень -->
+        </ol>
+
+        <div class="exercise-footer">
+            <button class="check-btn" onclick="checkQualTest()">Перевірити допуск</button>
+            <span class="result-badge" id="qualResultBadge"></span>
+        </div>
+    </div>
+
+    <!-- 3. ПОВІДОМЛЕННЯ ПРО БЛОКУВАННЯ (Окремий закритий блок ПЕРЕД обгорткою) -->
+    <div class="lock-banner" id="lockBanner">
+        🔒 Основні вправи заблоковані. Спочатку виконай без помилок завдання вище, щоб отримати можливість мати оцінку НЕ початкового рівня.
+    </div>
+
+    <!-- 4. ОБГОРТКА ДЛЯ ЗАБЛОКОВАНИХ ВПРАВ -->
+    <div id="mainExercisesWrapper" class="locked-exercises">
+        <div class="card">
+    <h2>🔊 New Vocabulary</h2>
+    <p class="task-instruction">Прослухай кожну групу слів (натисни на окреме англійське слово, щоб почути його вимову ще раз).</p>
+
+    <!-- 1 ГРУПА (7 слів) -->
+    <div class="vocab-group">
+        <div class="vocab-group-header">
+            <span class="vocab-group-title">Part 1 (Група 1)</span>
+            <button class="group-audio-btn" onclick="playAudio('sounds/group1.mp3', this)" data-text="library, librarian, catalogue, title, invention, to consult, to contain">
+                🔊 Слухати групу 1
+            </button>
+        </div>
+        <div class="vocab-list">
+            <div class="vocab-row">
+                <span class="vocab-en" onclick="speakText(this.textContent)">library</span>
+                <span class="vocab-ua">— бібліотека</span>
+            </div>
+            <div class="vocab-row">
+                <span class="vocab-en" onclick="speakText(this.textContent)">librarian</span>
+                <span class="vocab-ua">— бібліотекар</span>
+            </div>
+            <div class="vocab-row">
+                <span class="vocab-en" onclick="speakText(this.textContent)">catalogue</span>
+                <span class="vocab-ua">— каталог, перелік</span>
+            </div>
+            <div class="vocab-row">
+                <span class="vocab-en" onclick="speakText(this.textContent)">title</span>
+                <span class="vocab-ua">— назва (книги, фільму), заголовок</span>
+            </div>
+            <div class="vocab-row">
+                <span class="vocab-en" onclick="speakText(this.textContent)">invention</span>
+                <span class="vocab-ua">— винахід</span>
+            </div>
+            <div class="vocab-row">
+                <span class="vocab-en" onclick="speakText(this.textContent)">to consult</span>
+                <span class="vocab-ua">— радитися, звертатися за довідкою</span>
+            </div>
+            <div class="vocab-row">
+                <span class="vocab-en" onclick="speakText(this.textContent)">to contain</span>
+                <span class="vocab-ua">— містити в собі, вміщувати</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2 ГРУПА (7 слів) -->
+    <div class="vocab-group">
+        <div class="vocab-group-header">
+            <span class="vocab-group-title">Part 2 (Група 2)</span>
+            <button class="group-audio-btn" onclick="playAudio('sounds/group2.mp3', this)" data-text="to steal, complicated, generally, in favour of something, a fantasy novel, an autobiography, a cookbook">
+                🔊 Слухати групу 2
+            </button>
+        </div>
+        <div class="vocab-list">
+            <div class="vocab-row">
+                <span class="vocab-en" onclick="speakText(this.textContent)">to steal</span>
+                <span class="vocab-ua">— красти, викрадати</span>
+            </div>
+            <div class="vocab-row">
+                <span class="vocab-en" onclick="speakText(this.textContent)">complicated</span>
+                <span class="vocab-ua">— складний, заплутаний</span>
+            </div>
+            <div class="vocab-row">
+                <span class="vocab-en" onclick="speakText(this.textContent)">generally</span>
+                <span class="vocab-ua">— зазвичай, загалом</span>
+            </div>
+            <div class="vocab-row">
+                <span class="vocab-en" onclick="speakText(this.textContent)">in favour of something</span>
+                <span class="vocab-ua">— на користь чогось, за щось</span>
+            </div>
+            <div class="vocab-row">
+                <span class="vocab-en" onclick="speakText(this.textContent)">a fantasy novel</span>
+                <span class="vocab-ua">— фентезі-роман</span>
+            </div>
+            <div class="vocab-row">
+                <span class="vocab-en" onclick="speakText(this.textContent)">an autobiography</span>
+                <span class="vocab-ua">— автобіографія</span>
+            </div>
+            <div class="vocab-row">
+                <span class="vocab-en" onclick="speakText(this.textContent)">a cookbook</span>
+                <span class="vocab-ua">— кулінарна книга</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3 ГРУПА (7 слів) -->
+    <div class="vocab-group">
+        <div class="vocab-group-header">
+            <span class="vocab-group-title">Part 3 (Група 3)</span>
+            <button class="group-audio-btn" onclick="playAudio('sounds/group3.mp3', this)" data-text="a science fiction novel, a historical novel, a detective story, a thriller, a graphic novel, a self-help book, a travel guide">
+                🔊 Слухати групу 3
+            </button>
+        </div>
+        <div class="vocab-list">
+            <div class="vocab-row">
+                <span class="vocab-en" onclick="speakText(this.textContent)">a science fiction novel</span>
+                <span class="vocab-ua">— науково-фантастичний роман</span>
+            </div>
+            <div class="vocab-row">
+                <span class="vocab-en" onclick="speakText(this.textContent)">a historical novel</span>
+                <span class="vocab-ua">— історичний роман</span>
+            </div>
+            <div class="vocab-row">
+                <span class="vocab-en" onclick="speakText(this.textContent)">a detective story</span>
+                <span class="vocab-ua">— детектив, детективна історія</span>
+            </div>
+            <div class="vocab-row">
+                <span class="vocab-en" onclick="speakText(this.textContent)">a thriller</span>
+                <span class="vocab-ua">— трилер, гостросюжетний роман</span>
+            </div>
+            <div class="vocab-row">
+                <span class="vocab-en" onclick="speakText(this.textContent)">a graphic novel</span>
+                <span class="vocab-ua">— графічний роман, комікс</span>
+            </div>
+            <div class="vocab-row">
+                <span class="vocab-en" onclick="speakText(this.textContent)">a travel guide</span>
+                <span class="vocab-ua">— туристичний путівник</span>
+            </div>
+        </div>
+    </div>
+</div> <!-- <-- ОСЬ ЦЬОГО ЗАКРИВАЮЧОГО ТЕГУ НЕ ВИСТАЧАЛО ДЛЯ ПЕРШОЇ КАРТКИ -->
+
+
+   <!-- БЛОК ВВЕДЕННЯ НОВОЇ ЛЕКСИКИ (В один стовпець на всю ширину) -->
+<div class="card">
+    <h2>📖 Vocabulary Box</h2>
+    <p class="task-instruction">Натисни на <b>жирне слово</b>, щоб прослухати його вимову, та ознайомся з поясненням і прикладами вживання.</p>
+
+    <div class="vocab-group">
+        <div class="vocab-list" style="display: grid; grid-template-columns: 1fr; gap: 12px;">
+            
+            <div class="vocab-row" style="display: block; width: 100%; padding: 12px 14px; line-height: 1.55;">
+                <a href="javascript:void(0)" class="vocab-en" style="font-weight: bold; text-decoration: none;" onclick="playAudio('sounds/fiction.mp3', this)">🔊 Fiction, non-fiction</a>
+                <span class="vocab-ua"> — In general, books can be divided into two main groups: fiction and non-fiction. Fiction books are made-up stories, non-fiction books give us facts.</span>
+            </div>
+
+            <div class="vocab-row" style="display: block; width: 100%; padding: 12px 14px; line-height: 1.55;">
+                <a href="javascript:void(0)" class="vocab-en" style="font-weight: bold; text-decoration: none;" onclick="playAudio('sounds/context.mp3', this)">🔊 contents</a>
+                <span class="vocab-ua"> — the contents of a book/article. Have you discussed the contents of the play?</span>
+            </div>
+
+            <div class="vocab-row" style="display: block; width: 100%; padding: 12px 14px; line-height: 1.55;">
+                <a href="javascript:void(0)" class="vocab-en" style="font-weight: bold; text-decoration: none;" onclick="playAudio('sounds/tableofcontext.mp3', this)">🔊 a table of contents</a>
+                <span class="vocab-ua"> — The table of contents shows the order in which the topics in the book are discussed; it gives the title of each chapter and the page on which it begins.</span>
+            </div>
+
+            <div class="vocab-row" style="display: block; width: 100%; padding: 12px 14px; line-height: 1.55;">
+                <a href="javascript:void(0)" class="vocab-en" style="font-weight: bold; text-decoration: none;" onclick="playAudio('sounds/atmosphere.mp3', this)">🔊 an atmosphere</a>
+                <span class="vocab-ua"> — a warm atmosphere of understanding; in the atmosphere of love. This atmosphere created a special feeling.</span>
+            </div>
+
+            <div class="vocab-row" style="display: block; width: 100%; padding: 12px 14px; line-height: 1.55;">
+                <a href="javascript:void(0)" class="vocab-en" style="font-weight: bold; text-decoration: none;" onclick="playAudio('sounds/blurb.mp3', this)">🔊 a blurb</a>
+                <span class="vocab-ua"> — Blurbs are used to promote a book or other creative work. It is a short text which gives the most important information about the book. It is written by the author or the publisher. You can usually find it at the back of the book or on websites advertising the book.</span>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+     <!-- БЛОК ВИВЧЕННЯ ЛЕКСИКИ: BOOKS AND READING -->
+<div class="card">
+    <h2>📚 Vocabulary Cards: Books & Reading</h2>
+    <p class="task-instruction">Тут всі слова, які включені у словник твого підручника до теми 5.<br>Гортай картки слів (звук вмикається автоматично) або знайди потрібне слово через пошук.</p>
+
+    <!-- ПОЛЕ ПОШУКУ -->
+    <div style="margin-bottom: 14px; text-align: center;">
+        <input type="text" id="vocabSearchInput" placeholder="🔍 Введи англійське слово для пошуку..." 
+               oninput="searchVocabSlide(this.value)" autocomplete="off"
+               style="width: 100%; max-width: 360px; padding: 10px 14px; font-size: 1rem; border: 2px solid #cbd5e1; border-radius: 10px; outline: none; box-sizing: border-box;">
+        <div id="vocabSearchStatus" style="font-size: 0.85rem; color: #dc2626; margin-top: 5px; min-height: 18px;"></div>
+    </div>
+
+    <div class="jobs-slider-box">
+        <div class="job-counter" id="jobCounter">1 / 66</div>
+        
+        <!-- Картинка слайду (автоматично ховається, якщо файлу немає) -->
+        <img id="jobSlideImg" class="job-slide-img" src="pictures/vocab/1.png" alt="Vocabulary illustration" onerror="this.style.display='none'">
+
+        <div class="job-title-en" id="jobTitleEn">actually</div>
+        <div class="job-title-ua" id="jobTitleUa">насправді, фактично</div>
+
+        <div class="slider-controls">
+            <button type="button" class="nav-slide-btn" onclick="changeJobSlide(-1)">⬅ Назад</button>
+            <button type="button" class="group-audio-btn" onclick="speakCurrentJob()">🔊 Вимова</button>
+            <button type="button" class="nav-slide-btn" onclick="changeJobSlide(1)">Вперед ➡</button>
+        </div>
+    </div>
+</div>  
+ <!-- ВПРАВА 1: ВИБІР ЗІ СПИСКУ (Усі групи нової лексики в одній вправі) -->
+<div class="card exercise-block" data-sheet="Вправа 1">
+    <h2>Exercise 1. Complete the sentences (Обери потрібне слово зі списку)</h2>
+    <p class="task-instruction">Доповни речення вивченими словами з усіх груп лексики.</p>
+
+    <!-- ЧАСТИНА 1: Слова 1-ї групи (library, librarian, catalogue, title, invention, consult, contain) -->
+    <h3 style="color: var(--primary); font-size: 1.05rem; margin: 15px 0 10px 0;">Part 1</h3>
+    <ol class="question-list">
+        <li>
+            You can borrow interesting books for free at our school 
+            <select class="gap-select" data-answer="library">
+                <option value="">---</option>
+                <option value="library">library</option>
+                <option value="librarian">librarian</option>
+                <option value="catalogue">catalogue</option>
+                <option value="title">title</option>
+                <option value="invention">invention</option>
+                <option value="consult">consult</option>
+                <option value="contain">contain</option>
+            </select>.
+        </li>
+
+        <li>
+            Ask the 
+            <select class="gap-select" data-answer="librarian">
+                <option value="">---</option>
+                <option value="library">library</option>
+                <option value="librarian">librarian</option>
+                <option value="catalogue">catalogue</option>
+                <option value="title">title</option>
+                <option value="invention">invention</option>
+                <option value="consult">consult</option>
+                <option value="contain">contain</option>
+            </select>
+            if you cannot find the book on the shelf.
+        </li>
+
+        <li>
+            We checked the online 
+            <select class="gap-select" data-answer="catalogue">
+                <option value="">---</option>
+                <option value="library">library</option>
+                <option value="librarian">librarian</option>
+                <option value="catalogue">catalogue</option>
+                <option value="title">title</option>
+                <option value="invention">invention</option>
+                <option value="consult">consult</option>
+                <option value="contain">contain</option>
+            </select>
+            to see if the new novel was available.
+        </li>
+
+        <li>
+            I remember the story well, but I forgot the 
+            <select class="gap-select" data-answer="title">
+                <option value="">---</option>
+                <option value="library">library</option>
+                <option value="librarian">librarian</option>
+                <option value="catalogue">catalogue</option>
+                <option value="title">title</option>
+                <option value="invention">invention</option>
+                <option value="consult">consult</option>
+                <option value="contain">contain</option>
+            </select>
+            of the book.
+        </li>
+
+        <li>
+            The printing press was a great 
+            <select class="gap-select" data-answer="invention">
+                <option value="">---</option>
+                <option value="library">library</option>
+                <option value="librarian">librarian</option>
+                <option value="catalogue">catalogue</option>
+                <option value="title">title</option>
+                <option value="invention">invention</option>
+                <option value="consult">consult</option>
+                <option value="contain">contain</option>
+            </select>
+            that made books cheaper.
+        </li>
+
+        <li>
+            Students often 
+            <select class="gap-select" data-answer="consult">
+                <option value="">---</option>
+                <option value="library">library</option>
+                <option value="librarian">librarian</option>
+                <option value="catalogue">catalogue</option>
+                <option value="title">title</option>
+                <option value="invention">invention</option>
+                <option value="consult">consult</option>
+                <option value="contain">contain</option>
+            </select>
+            an encyclopaedia when they write reports.
+        </li>
+
+        <li>
+            These reference books 
+            <select class="gap-select" data-answer="contain">
+                <option value="">---</option>
+                <option value="library">library</option>
+                <option value="librarian">librarian</option>
+                <option value="catalogue">catalogue</option>
+                <option value="title">title</option>
+                <option value="invention">invention</option>
+                <option value="consult">consult</option>
+                <option value="contain">contain</option>
+            </select>
+            a lot of useful facts and maps.
+        </li>
+    </ol>
+
+    <!-- ЧАСТИНА 2: Слова 2-ї групи (steal, complicated, generally, in favour of, a fantasy novel, an autobiography, a cookbook) -->
+    <h3 style="color: var(--primary); font-size: 1.05rem; margin: 20px 0 10px 0;">Part 2</h3>
+    <ol class="question-list" start="8">
+        <li>
+            In the story, a clever thief tried to 
+            <select class="gap-select" data-answer="steal">
+                <option value="">---</option>
+                <option value="steal">steal</option>
+                <option value="complicated">complicated</option>
+                <option value="generally">generally</option>
+                <option value="in favour of">in favour of</option>
+                <option value="a fantasy novel">a fantasy novel</option>
+                <option value="an autobiography">an autobiography</option>
+                <option value="a cookbook">a cookbook</option>
+            </select>
+            a rare manuscript from the museum.
+        </li>
+
+        <li>
+            The plot of this book is too 
+            <select class="gap-select" data-answer="complicated">
+                <option value="">---</option>
+                <option value="steal">steal</option>
+                <option value="complicated">complicated</option>
+                <option value="generally">generally</option>
+                <option value="in favour of">in favour of</option>
+                <option value="a fantasy novel">a fantasy novel</option>
+                <option value="an autobiography">an autobiography</option>
+                <option value="a cookbook">a cookbook</option>
+            </select>,
+            so it is hard to follow all the characters.
+        </li>
+
+        <li>
+            <select class="gap-select" data-answer="Generally">
+                <option value="">---</option>
+                <option value="Steal">Steal</option>
+                <option value="Complicated">Complicated</option>
+                <option value="Generally">Generally</option>
+                <option value="In favour of">In favour of</option>
+                <option value="A fantasy novel">A fantasy novel</option>
+                <option value="An autobiography">An autobiography</option>
+                <option value="A cookbook">A cookbook</option>
+            </select>,
+            teenagers prefer reading adventure stories in their free time.
+        </li>
+
+        <li>
+            Most students in our class voted 
+            <select class="gap-select" data-answer="in favour of">
+                <option value="">---</option>
+                <option value="steal">steal</option>
+                <option value="complicated">complicated</option>
+                <option value="generally">generally</option>
+                <option value="in favour of">in favour of</option>
+                <option value="a fantasy novel">a fantasy novel</option>
+                <option value="an autobiography">an autobiography</option>
+                <option value="a cookbook">a cookbook</option>
+            </select>
+            creating a reading club at school.
+        </li>
+
+        <li>
+            If you like magic, dragons, and wizards, you should read 
+            <select class="gap-select" data-answer="a fantasy novel">
+                <option value="">---</option>
+                <option value="steal">steal</option>
+                <option value="complicated">complicated</option>
+                <option value="generally">generally</option>
+                <option value="in favour of">in favour of</option>
+                <option value="a fantasy novel">a fantasy novel</option>
+                <option value="an autobiography">an autobiography</option>
+                <option value="a cookbook">a cookbook</option>
+            </select>.
+        </li>
+
+        <li>
+            A famous footballer wrote 
+            <select class="gap-select" data-answer="an autobiography">
+                <option value="">---</option>
+                <option value="steal">steal</option>
+                <option value="complicated">complicated</option>
+                <option value="generally">generally</option>
+                <option value="in favour of">in favour of</option>
+                <option value="a fantasy novel">a fantasy novel</option>
+                <option value="an autobiography">an autobiography</option>
+                <option value="a cookbook">a cookbook</option>
+            </select>
+            about his childhood and career.
+        </li>
+
+        <li>
+            My mum opened 
+            <select class="gap-select" data-answer="a cookbook">
+                <option value="">---</option>
+                <option value="steal">steal</option>
+                <option value="complicated">complicated</option>
+                <option value="generally">generally</option>
+                <option value="in favour of">in favour of</option>
+                                <option value="a fantasy novel">a fantasy novel</option>
+                <option value="an autobiography">an autobiography</option>
+                <option value="a cookbook">a cookbook</option>
+            </select>
+            to find a recipe for chocolate pancakes.
+        </li>
+    </ol>
+
+    <!-- ЧАСТИНА 3: Нові 5 слів/виразів (fiction, non-fiction, contents, table of contents, atmosphere, blurb) -->
+    <h3 style="color: var(--primary); font-size: 1.05rem; margin: 20px 0 10px 0;">Part 3</h3>
+    <ol class="question-list" start="15">
+        <li>
+            Books with made-up stories about wizards or space adventures belong to 
+            <select class="gap-select" data-answer="fiction">
+                <option value="">---</option>
+                <option value="fiction">fiction</option>
+                <option value="non-fiction">non-fiction</option>
+                <option value="contents">contents</option>
+                <option value="table of contents">table of contents</option>
+                <option value="atmosphere">atmosphere</option>
+                <option value="blurb">blurb</option>
+            </select>.
+        </li>
+
+        <li>
+            Encyclopaedias, biographies, and history books are examples of 
+            <select class="gap-select" data-answer="non-fiction">
+                <option value="">---</option>
+                <option value="fiction">fiction</option>
+                <option value="non-fiction">non-fiction</option>
+                <option value="contents">contents</option>
+                <option value="table of contents">table of contents</option>
+                <option value="atmosphere">atmosphere</option>
+                <option value="blurb">blurb</option>
+            </select>
+            because they give us real facts.
+        </li>
+
+        <li>
+            Look at the 
+            <select class="gap-select" data-answer="table of contents">
+                <option value="">---</option>
+                <option value="fiction">fiction</option>
+                <option value="non-fiction">non-fiction</option>
+                <option value="contents">contents</option>
+                <option value="table of contents">table of contents</option>
+                <option value="atmosphere">atmosphere</option>
+                <option value="blurb">blurb</option>
+            </select>
+            at the beginning of the book to see on which page Chapter 5 starts.
+        </li>
+
+        <li>
+            Before buying a book, I always read the short 
+            <select class="gap-select" data-answer="blurb">
+                <option value="">---</option>
+                <option value="fiction">fiction</option>
+                <option value="non-fiction">non-fiction</option>
+                <option value="contents">contents</option>
+                <option value="table of contents">table of contents</option>
+                <option value="atmosphere">atmosphere</option>
+                <option value="blurb">blurb</option>
+            </select>
+            on the back cover to find out what the story is about.
+        </li>
+
+        <li>
+            At our literature lesson, we discussed the 
+            <select class="gap-select" data-answer="contents">
+                <option value="">---</option>
+                <option value="fiction">fiction</option>
+                <option value="non-fiction">non-fiction</option>
+                <option value="contents">contents</option>
+                <option value="table of contents">table of contents</option>
+                <option value="atmosphere">atmosphere</option>
+                <option value="blurb">blurb</option>
+            </select>
+            of the play we had just read.
+        </li>
+
+        <li>
+            Soft music and warm lights created a cosy 
+            <select class="gap-select" data-answer="atmosphere">
+                <option value="">---</option>
+                <option value="fiction">fiction</option>
+                <option value="non-fiction">non-fiction</option>
+                <option value="contents">contents</option>
+                <option value="table of contents">table of contents</option>
+                <option value="atmosphere">atmosphere</option>
+                <option value="blurb">blurb</option>
+            </select>
+            in the reading room.
+        </li>
+    </ol>
+
+    <div class="exercise-footer">
+        <button class="check-btn" onclick="checkExercise(this)">Перевірити та надіслати</button>
+        <span class="result-badge"></span>
+    </div>
+</div>
+<!-- БЛОК ТЕКСТУ / ДІАЛОГУ (Інтерв'ю з підлітками) -->
+<div class="card dialogue-card">
+    <h2>🎧 Read and Listen: iPads vs Textbooks in School</h2>
+
+    <div class="dialogue-scene">
+        <div class="scene-left">
+            <img src="pictures/reporter.png" alt="Reporter">
+        </div>
+
+        <div class="scene-center">
+            <p style="margin: 0 0 10px 0;">
+                Прочитай інтерв'ю. Натисни на ім'я спікера, щоб почути репліку, або прослухай весь запис:
+            </p>
+            <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;">
+                <button type="button" class="group-audio-btn" id="fullDialogBtn" onclick="toggleFullDialogue('sounds/iPad.mp3', this)">
+                    🎧 Слухати весь діалог
+                </button>
+            </div>
+        </div>
+
+        <div class="scene-right">
+            <img src="pictures/teens.png" alt="Teenagers">
+        </div>
+    </div>
+
+    <div class="dialogue-list">
+        <div class="dialogue-line reporter-line">
+            <button type="button" class="speaker-btn" onclick="speakDialogue(this, 'female', 1.18)">🔊 Nicky:</button>
+            <span class="speech-text">Some schools in America have stopped buying textbooks and have started giving students iPads. Lucky students, I say! I’d love to have an iPad.</span>
+        </div>
+
+        <div class="dialogue-line reporter-line">
+            <button type="button" class="speaker-btn" onclick="speakDialogue(this, 'male', 0.98)">🔊 Ben:</button>
+            <span class="speech-text">Well, I use my iPad a lot and I love it. But what do British students think? Here’s our reporter Alex with the story.</span>
+        </div>
+
+        <div class="dialogue-line reporter-line">
+            <button type="button" class="speaker-btn" onclick="speakDialogue(this, 'male', 1.05)">🔊 Reporter:</button>
+            <span class="speech-text">I’m here with four students from a school in London — Josh, Asha, Victor and Caitlin. So, Josh first — tell me, would you like to use an iPad in school?</span>
+        </div>
+
+        <div class="dialogue-line teen-line">
+            <button type="button" class="speaker-btn" onclick="speakDialogue(this, 'male', 0.92)">🔊 Josh:</button>
+            <span class="speech-text">Of course! I think everyone would! I’m happier using a computer than reading books. It’s faster, more interesting, more modern... everything.</span>
+        </div>
+
+        <div class="dialogue-line reporter-line">
+            <button type="button" class="speaker-btn" onclick="speakDialogue(this, 'male', 1.05)">🔊 Reporter:</button>
+            <span class="speech-text">Wow!</span>
+        </div>
+
+        <div class="dialogue-line teen-line">
+            <button type="button" class="speaker-btn" onclick="speakDialogue(this, 'male', 0.92)">🔊 Josh:</button>
+            <span class="speech-text">And you look much cooler when you’re using an iPad.</span>
+        </div>
+
+        <div class="dialogue-line reporter-line">
+            <button type="button" class="speaker-btn" onclick="speakDialogue(this, 'male', 1.05)">🔊 Reporter:</button>
+            <span class="speech-text">Asha, how about you? Are you a fan of iPads in schools, too?</span>
+        </div>
+
+        <div class="dialogue-line teen-line">
+            <button type="button" class="speaker-btn" onclick="speakDialogue(this, 'female', 1.22)">🔊 Asha:</button>
+            <span class="speech-text">No, I’m not, actually. iPads cost £500 each — so, they’re much more expensive than books. I think it’s better to spend money on normal computers that everyone can use.</span>
+        </div>
+
+        <div class="dialogue-line reporter-line">
+            <button type="button" class="speaker-btn" onclick="speakDialogue(this, 'male', 1.05)">🔊 Reporter:</button>
+            <span class="speech-text">So, the cost is a problem for you.</span>
+        </div>
+
+        <div class="dialogue-line teen-line">
+            <button type="button" class="speaker-btn" onclick="speakDialogue(this, 'female', 1.22)">🔊 Asha:</button>
+            <span class="speech-text">Yes, but another thing is... iPads are great at home, but kids are less careful with school things, so... erm... the iPads would get broken.</span>
+        </div>
+
+        <div class="dialogue-line reporter-line">
+            <button type="button" class="speaker-btn" onclick="speakDialogue(this, 'male', 1.05)">🔊 Reporter:</button>
+            <span class="speech-text">So, Asha is not a fan. How about you, Victor?</span>
+        </div>
+
+        <div class="dialogue-line teen-line">
+            <button type="button" class="speaker-btn" onclick="speakDialogue(this, 'male', 0.85)">🔊 Victor:</button>
+            <span class="speech-text">I think it’s a good idea — mostly. Erm... I feel much more comfortable reading a computer screen than reading a book. But I disagree with Asha about the cost — I think iPads would actually be cheaper than books.</span>
+        </div>
+
+        <div class="dialogue-line reporter-line">
+            <button type="button" class="speaker-btn" onclick="speakDialogue(this, 'male', 1.05)">🔊 Reporter:</button>
+            <span class="speech-text">How is that?</span>
+        </div>
+
+        <div class="dialogue-line teen-line">
+            <button type="button" class="speaker-btn" onclick="speakDialogue(this, 'male', 0.85)">🔊 Victor:</button>
+            <span class="speech-text">Well, books get old — after two or three years you need to buy new ones.</span>
+        </div>
+
+        <div class="dialogue-line reporter-line">
+            <button type="button" class="speaker-btn" onclick="speakDialogue(this, 'male', 1.05)">🔊 Reporter:</button>
+            <span class="speech-text">Why’s that?</span>
+        </div>
+
+        <div class="dialogue-line teen-line">
+            <button type="button" class="speaker-btn" onclick="speakDialogue(this, 'male', 0.85)">🔊 Victor:</button>
+            <span class="speech-text">Well, firstly, they get old and then the subjects in the books get old, too. For example, in my English textbook there is a photo of Prince William — he looks about nine years old in it! But with an iPad, you can get new pages and pictures in seconds.</span>
+        </div>
+
+        <div class="dialogue-line reporter-line">
+            <button type="button" class="speaker-btn" onclick="speakDialogue(this, 'male', 1.05)">🔊 Reporter:</button>
+            <span class="speech-text">You said you’re mostly in favour of iPads. Why not completely?</span>
+        </div>
+
+        <div class="dialogue-line teen-line">
+            <button type="button" class="speaker-btn" onclick="speakDialogue(this, 'male', 0.85)">🔊 Victor:</button>
+            <span class="speech-text">Well, iPads are fantastic, and they cost a lot of money; so I’d be worried to carry one in my bag — people would want to steal it.</span>
+        </div>
+
+        <div class="dialogue-line reporter-line">
+            <button type="button" class="speaker-btn" onclick="speakDialogue(this, 'male', 1.05)">🔊 Reporter:</button>
+            <span class="speech-text">Thank you. Now Caitlin, what do you think?</span>
+        </div>
+
+        <div class="dialogue-line teen-line">
+            <button type="button" class="speaker-btn" onclick="speakDialogue(this, 'female', 1.12)">🔊 Caitlin:</button>
+            <span class="speech-text">I’d love an iPad. All students enjoy using an iPad, so they would enjoy learning more. Also, my timetable is complicated with lots of subjects and books, but with an iPad I just have one thing in my bag, so iPads are lighter to carry.</span>
+        </div>
+
+        <div class="dialogue-line reporter-line">
+            <button type="button" class="speaker-btn" onclick="speakDialogue(this, 'male', 1.05)">🔊 Reporter:</button>
+            <span class="speech-text">So, thanks everyone — very interesting opinions there, generally in favour of having iPads in school.</span>
+        </div>
+    </div>
+</div>
+<!-- ВПРАВА 2: ВСТАНОВЛЕННЯ ВІДПОВІДНОСТІ ЗА ЗМІСТОМ ДІАЛОГУ (12 тверджень) -->
+<div class="card exercise-block" data-sheet="Вправа 2">
+    <h2>Exercise 2. Who is it about? (Хто це сказав / Про кого йдеться?)</h2>
+    <p class="task-instruction">Опрацюй діалог вище та обери персонажа, до якого стосується кожне твердження.</p>
+
+    <div class="match-row">
+        <div class="match-left">1. ... mentions that some American schools give iPads instead of textbooks.</div>
+        <div class="match-right">
+            <select class="gap-select" data-answer="Nicky">
+                <option value="">-- оберіть персонажа --</option>
+                <option value="Nicky">Nicky</option>
+                <option value="Ben">Ben</option>
+                <option value="Reporter (Alex)">Reporter (Alex)</option>
+                <option value="Josh">Josh</option>
+                <option value="Asha">Asha</option>
+                <option value="Victor">Victor</option>
+                <option value="Caitlin">Caitlin</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="match-row">
+        <div class="match-left">2. ... already uses an iPad a lot and introduces the reporter from London.</div>
+        <div class="match-right">
+            <select class="gap-select" data-answer="Ben">
+                <option value="">-- оберіть персонажа --</option>
+                <option value="Nicky">Nicky</option>
+                <option value="Ben">Ben</option>
+                <option value="Reporter (Alex)">Reporter (Alex)</option>
+                <option value="Josh">Josh</option>
+                <option value="Asha">Asha</option>
+                <option value="Victor">Victor</option>
+                <option value="Caitlin">Caitlin</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="match-row">
+        <div class="match-left">3. ... thinks using an iPad makes you look much cooler and is faster than reading books.</div>
+        <div class="match-right">
+            <select class="gap-select" data-answer="Josh">
+                <option value="">-- оберіть персонажа --</option>
+                <option value="Nicky">Nicky</option>
+                <option value="Ben">Ben</option>
+                <option value="Reporter (Alex)">Reporter (Alex)</option>
+                <option value="Josh">Josh</option>
+                <option value="Asha">Asha</option>
+                <option value="Victor">Victor</option>
+                <option value="Caitlin">Caitlin</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="match-row">
+        <div class="match-left">4. ... says iPads cost £500 each and are too expensive for schools.</div>
+        <div class="match-right">
+            <select class="gap-select" data-answer="Asha">
+                <option value="">-- оберіть персонажа --</option>
+                <option value="Nicky">Nicky</option>
+                <option value="Ben">Ben</option>
+                <option value="Reporter (Alex)">Reporter (Alex)</option>
+                <option value="Josh">Josh</option>
+                <option value="Asha">Asha</option>
+                <option value="Victor">Victor</option>
+                <option value="Caitlin">Caitlin</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="match-row">
+        <div class="match-left">5. ... worries that school iPads would get broken because kids are not careful enough.</div>
+        <div class="match-right">
+            <select class="gap-select" data-answer="Asha">
+                <option value="">-- оберіть персонажа --</option>
+                <option value="Nicky">Nicky</option>
+                <option value="Ben">Ben</option>
+                <option value="Reporter (Alex)">Reporter (Alex)</option>
+                <option value="Josh">Josh</option>
+                <option value="Asha">Asha</option>
+                <option value="Victor">Victor</option>
+                <option value="Caitlin">Caitlin</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="match-row">
+        <div class="match-left">6. ... feels more comfortable reading from a computer screen than from a paper book.</div>
+        <div class="match-right">
+            <select class="gap-select" data-answer="Victor">
+                <option value="">-- оберіть персонажа --</option>
+                <option value="Nicky">Nicky</option>
+                <option value="Ben">Ben</option>
+                <option value="Reporter (Alex)">Reporter (Alex)</option>
+                <option value="Josh">Josh</option>
+                <option value="Asha">Asha</option>
+                <option value="Victor">Victor</option>
+                <option value="Caitlin">Caitlin</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="match-row">
+        <div class="match-left">7. ... explains that textbooks get old quickly, giving an example of Prince William’s photo.</div>
+        <div class="match-right">
+            <select class="gap-select" data-answer="Victor">
+                <option value="">-- оберіть персонажа --</option>
+                <option value="Nicky">Nicky</option>
+                <option value="Ben">Ben</option>
+                <option value="Reporter (Alex)">Reporter (Alex)</option>
+                <option value="Josh">Josh</option>
+                <option value="Asha">Asha</option>
+                <option value="Victor">Victor</option>
+                <option value="Caitlin">Caitlin</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="match-row">
+        <div class="match-left">8. ... would be worried to carry an expensive iPad in a bag because someone might steal it.</div>
+        <div class="match-right">
+            <select class="gap-select" data-answer="Victor">
+                <option value="">-- оберіть персонажа --</option>
+                <option value="Nicky">Nicky</option>
+                <option value="Ben">Ben</option>
+                <option value="Reporter (Alex)">Reporter (Alex)</option>
+                <option value="Josh">Josh</option>
+                <option value="Asha">Asha</option>
+                <option value="Victor">Victor</option>
+                <option value="Caitlin">Caitlin</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="match-row">
+        <div class="match-left">9. ... has a complicated timetable with many books and thinks an iPad is much lighter to carry.</div>
+        <div class="match-right">
+            <select class="gap-select" data-answer="Caitlin">
+                <option value="">-- оберіть персонажа --</option>
+                <option value="Nicky">Nicky</option>
+                <option value="Ben">Ben</option>
+                <option value="Reporter (Alex)">Reporter (Alex)</option>
+                <option value="Josh">Josh</option>
+                <option value="Asha">Asha</option>
+                <option value="Victor">Victor</option>
+                <option value="Caitlin">Caitlin</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="match-row">
+        <div class="match-left">10. ... believes all students would enjoy learning more if they used iPads.</div>
+        <div class="match-right">
+            <select class="gap-select" data-answer="Caitlin">
+                <option value="">-- оберіть персонажа --</option>
+                <option value="Nicky">Nicky</option>
+                <option value="Ben">Ben</option>
+                <option value="Reporter (Alex)">Reporter (Alex)</option>
+                <option value="Josh">Josh</option>
+                <option value="Asha">Asha</option>
+                <option value="Victor">Victor</option>
+                <option value="Caitlin">Caitlin</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="match-row">
+        <div class="match-left">11. ... prefers buying normal computers that everyone at school can share.</div>
+        <div class="match-right">
+            <select class="gap-select" data-answer="Asha">
+                <option value="">-- оберіть персонажа --</option>
+                <option value="Nicky">Nicky</option>
+                <option value="Ben">Ben</option>
+                <option value="Reporter (Alex)">Reporter (Alex)</option>
+                <option value="Josh">Josh</option>
+                <option value="Asha">Asha</option>
+                <option value="Victor">Victor</option>
+                <option value="Caitlin">Caitlin</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="match-row">
+        <div class="match-left">12. ... concludes that the students are generally in favour of having iPads in school.</div>
+        <div class="match-right">
+            <select class="gap-select" data-answer="Reporter (Alex)">
+                <option value="">-- оберіть персонажа --</option>
+                <option value="Nicky">Nicky</option>
+                <option value="Ben">Ben</option>
+                <option value="Reporter (Alex)">Reporter (Alex)</option>
+                <option value="Josh">Josh</option>
+                <option value="Asha">Asha</option>
+                <option value="Victor">Victor</option>
+                <option value="Caitlin">Caitlin</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="exercise-footer">
+        <button class="check-btn" onclick="checkExercise(this)">Перевірити та надіслати</button>
+        <span class="result-badge"></span>
+    </div>
+</div>
+<!-- БЛОК ЧИТАННЯ: OUR FRIENDS AND TEACHERS -->
+<div class="card reading-card">
+    <h2>📖 Read and Listen: Our Friends and Teachers</h2>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; background: #f8fafc; padding: 10px 14px; border-radius: 10px; border: 1px solid #e2e8f0;">
+        <span style="font-size: 0.95rem; color: #475569;">
+            Прослухай весь текст або натисни на будь-який абзац, щоб почути його вимову:
+        </span>
+        <button type="button" class="group-audio-btn" onclick="toggleAudioTrack('sounds/read.mp3', this)">
+            🎧 Слухати текст
+        </button>
+    </div>
+
+    <div class="reading-body" style="line-height: 1.7; font-size: 1.05rem; color: #1e293b; text-align: justify;">
+        <!-- Ілюстрація з обтіканням текстом праворуч -->
+        <img src="pictures/oldbook.png" 
+             alt="Old Book" 
+             width="236" 
+             height="141" 
+             style="float: right; margin: 4px 0 12px 18px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.12); max-width: 100%; height: auto;">
+
+        <p class="speech-text" onclick="speakText(this.textContent)" title="Натисни, щоб прослухати абзац" style="cursor: pointer; margin-top: 0;">
+            ‘Books and friends should be few but good,’ says an English proverb. ‘Except a living man there is nothing more wonderful than a book! It teaches us and opens its heart to us as a brother,’ wrote Charles Kingsley, an English writer of the 19th century. The book is certainly a friend and a teacher. We learn many things by reading books. Books teach people to live. After reading some books it is easy to understand what should be done and what must not be done. There are books which help students with their lessons.
+        </p>
+
+        <p class="speech-text" onclick="speakText(this.textContent)" title="Натисни, щоб прослухати абзац" style="cursor: pointer;">
+            In ancient times books were written by hand and few copies were made. Sometimes several men were needed to copy a book as the work was slow. For many years the number of books in the world was very small. Only a few people had copies of them to read and study. The invention of printing changed a lot in history. Printing played a very important role in the development of culture, science and literature.
+        </p>
+
+        <p class="speech-text" onclick="speakText(this.textContent)" title="Натисни, щоб прослухати абзац" style="cursor: pointer; margin-bottom: 0;">
+            Today, there are many thousands of public libraries in Ukraine. Librarians are always ready to help people find a book on any subject if those do not know the title of the book they want. Those who know how to use the catalogue can find a book and needn't consult the librarian. Conferences, exhibitions and other events take place in libraries. Thematic selections of books are prepared beforehand to help the visitors develop their reading preferences. Many libraries have reading rooms and the rooms equipped with computers to give the opportunity to work with the Internet. Some libraries have a room where students learning a foreign language can have practice in speaking and listening.
+        </p>
+
+        <div style="clear: both;"></div>
+    </div>
+</div>
+<!-- ВПРАВА 1: ДОПОВНЕННЯ РЕЧЕНЬ ЗА ЗМІСТОМ ТЕКСТУ (6 випадкових із 14) -->
+<div class="card exercise-block" data-sheet="Вправа 1" id="readingCompBlock">
+    <h2>✍️ Exercise 3. Complete the sentences according to the text</h2>
+    <p class="task-instruction">
+        Доповни речення за змістом прочитаного тексту (використовуй слова та вирази з тексту вище):
+    </p>
+
+    <ol class="question-list" id="readingSentenceList">
+        <!-- Сюди скрипт автоматично вставить 6 випадкових речень -->
+    </ol>
+
+    <div class="exercise-footer">
+        <button type="button" class="check-btn" onclick="checkExercise(this)">Перевірити та надіслати</button>
+        <button type="button" class="check-btn" onclick="renderRandomReadingExercise()" style="background: #64748b; margin-left: 8px;">🔄 Інші 6 речень</button>
+        <span class="result-badge"></span>
+    </div>
+</div>
+<!-- ГРАМАТИЧНИЙ БЛОК: DEFINING AND NON-DEFINING RELATIVE CLAUSES -->
+<div class="card grammar-card">
+    <h2>📘 Grammar: Defining &amp; Non-defining Relative Clauses</h2>
+    <p class="task-instruction">
+        Означальні підрядні речення (<b>Relative Clauses</b>) пояснюють іменник перед ними та приєднуються за допомогою слів <b>who</b> (хто/який — про людей), <b>which</b> (який — про речі/тварин), <b>that</b> (який — про людей і речі), <b>whose</b> (чий), <b>where</b> (де). Натисни на будь-який приклад, щоб прослухати його.
+    </p>
+
+    <!-- Порівняльна таблиця двох типів речень -->
+    <div style="overflow-x: auto; margin-bottom: 18px;">
+        <table style="width: 100%; border-collapse: collapse; background: #ffffff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+            <thead>
+                <tr style="background: #1e293b; color: #ffffff; text-align: left;">
+                    <th style="padding: 12px 14px; width: 50%; border-right: 1px solid #334155;">
+                        1. Defining Relative Clauses<br>
+                        <span style="font-weight: normal; font-size: 0.85rem; color: #cbd5e1;">(Обмежувальні — необхідна інформація)</span>
+                    </th>
+                    <th style="padding: 12px 14px; width: 50%;">
+                        2. Non-defining Relative Clauses<br>
+                        <span style="font-weight: normal; font-size: 0.85rem; color: #cbd5e1;">(Описові — додаткова інформація)</span>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="vertical-align: top; border-bottom: 1px solid #e2e8f0;">
+                    <td style="padding: 12px 14px; border-right: 1px solid #e2e8f0;">
+                        <b>Навіщо вживаємо:</b> уточнює, <i>про кого або про що саме</i> йде мова. Без цієї частини речення втрачає сенс або стає незрозумілим.
+                    </td>
+                    <td style="padding: 12px 14px;">
+                        <b>Навіщо вживаємо:</b> додає цікаву, але <i>не обов’язкову</i> деталь про вже відомий об’єкт чи людину. Якщо її прибрати — основний зміст збережеться.
+                    </td>
+                </tr>
+                <tr style="vertical-align: top; border-bottom: 1px solid #e2e8f0; background: #f8fafc;">
+                    <td style="padding: 12px 14px; border-right: 1px solid #e2e8f0;">
+                        <b>Коми:</b> <span style="color: #dc2626; font-weight: bold;">НЕ ставляться!</span>
+                    </td>
+                    <td style="padding: 12px 14px;">
+                        <b>Коми:</b> <span style="color: #16a34a; font-weight: bold;">ОБОВ’ЯЗКОВО виділяється комами</span> з обох боків (або комою в кінці).
+                    </td>
+                </tr>
+                <tr style="vertical-align: top; border-bottom: 1px solid #e2e8f0;">
+                    <td style="padding: 12px 14px; border-right: 1px solid #e2e8f0;">
+                        <b>Сполучні слова:</b> можна вживати <b>who</b>, <b>which</b> та <b>that</b>.<br>
+                        <span style="font-size: 0.9rem; color: #475569;">(Якщо далі йде підмет, <i>who/which/that</i> можна опустити: <i>The book (that) I read is great.</i>)</span>
+                    </td>
+                    <td style="padding: 12px 14px;">
+                        <b>Сполучні слова:</b> вживаємо лише <b>who</b> або <b>which</b>.<br>
+                        <span style="font-size: 0.9rem; color: #dc2626; font-weight: 600;">Слово THAT вживати ЗАБОРОНЕНО! Опускати сполучне слово не можна.</span>
+                    </td>
+                </tr>
+                                <tr style="vertical-align: top; background: #f8fafc;">
+                    <td style="padding: 12px 14px; border-right: 1px solid #e2e8f0;">
+                        <b>Приклади:</b>
+                        <div onclick="speakText(this.querySelector('.speech-text').textContent)" style="cursor: pointer; margin-top: 6px; padding: 8px; background: #eff6ff; border-radius: 6px; border-left: 3px solid #2563eb;">
+                            <span>🔊</span> <span class="speech-text">The girl <b>who, that</b> works in the library is my sister.</span>
+                        </div>
+                        <div style="font-size: 0.88rem; color: #475569; margin: 4px 0 8px;">(Дівчина, яка працює в бібліотеці, — моя сестра. — <i>Без уточнення невідомо, яка саме дівчина.</i>)</div>
+
+                        <div onclick="speakText(this.querySelector('.speech-text').textContent)" style="cursor: pointer; padding: 8px; background: #eff6ff; border-radius: 6px; border-left: 3px solid #2563eb;">
+                            <span>🔊</span> <span class="speech-text">I like books <b>which, that</b> have an exciting plot.</span>
+                        </div>
+                        <div style="font-size: 0.88rem; color: #475569; margin-top: 4px;">(Мені подобаються книжки, які мають захопливий сюжет.)</div>
+                    </td>
+                    <td style="padding: 12px 14px;">
+                        <b>Приклади:</b>
+                        <div onclick="speakText(this.querySelector('.speech-text').textContent)" style="cursor: pointer; margin-top: 6px; padding: 8px; background: #f0fdf4; border-radius: 6px; border-left: 3px solid #16a34a;">
+                            <span>🔊</span> <span class="speech-text">My sister<b>, who</b> works in the library<b>,</b> loves reading.</span>
+                        </div>
+                        <div style="font-size: 0.88rem; color: #475569; margin: 4px 0 8px;">(Моя сестра, яка працює в бібліотеці, любить читати. — <i>Ми вже знаємо, про кого мова.</i>)</div>
+
+                        <div onclick="speakText(this.querySelector('.speech-text').textContent)" style="cursor: pointer; padding: 8px; background: #f0fdf4; border-radius: 6px; border-left: 3px solid #16a34a;">
+                            <span>🔊</span> <span class="speech-text">“Harry Potter”<b>, which</b> was written by J.K. Rowling<b>,</b> is famous worldwide.</span>
+                        </div>
+                        <div style="font-size: 0.88rem; color: #475569; margin-top: 4px;">(«Гаррі Поттер», який написала Дж. К. Роулінг, відомий у всьому світі.)</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Коротка пам'ятка-підказка для учнів -->
+    <div style="background: #fefce8; border: 1px solid #fde047; border-radius: 10px; padding: 12px 16px; font-size: 0.95rem; color: #854d0e;">
+        💡 <b>Швидке правило для тестів:</b><br>
+        • Бачиш <b>коми</b> навколо підрядного речення → обирай <b>who</b> (для людей) або <b>which</b> (для предметів), але <u>ніколи</u> не став <b>that</b>.<br>
+        • <b>Ком немає</b> → підійде і <b>who / which</b>, і універсальне слово <b>that</b>.
+    </div>
+</div>
+<!-- ВПРАВА 2: RELATIVE CLAUSES (DEFINING & NON-DEFINING) -->
+<div class="card exercise-block" data-sheet="Вправа 2" id="relativeClausesBlock">
+    <h2>🧩 Exercise 4. Choose the correct relative pronoun (who, which, that, whose, where)</h2>
+    <p class="task-instruction">
+        Обери правильне сполучне слово. Звертай увагу на те, про кого чи про що йде мова, а також на <b>наявність ком</b> (пам'ятай: після коми <i>that</i> не вживається!).
+    </p>
+
+    <ol class="question-list" id="relativeClausesList">
+        <!-- Сюди скрипт автоматично вставить 8 випадкових речень -->
+    </ol>
+
+    <div class="exercise-footer">
+        <button type="button" class="check-btn" onclick="checkExercise(this)">Перевірити та надіслати</button>
+        <button type="button" class="check-btn" onclick="renderRandomRelativeExercise()" style="background: #64748b; margin-left: 8px;">🔄 Інші 8 речень</button>
+        <span class="result-badge"></span>
+    </div>
+</div>
+<!-- БЛОК СКЛАДНОГО АУДІЮВАННЯ (БЕЗ ТЕКСТУ, З РЕГУЛЮВАННЯМ ШВИДКОСТІ ТА ГУЧНОСТІ) -->
+<div class="card listening-card" id="hardListeningBlock">
+    <h2>🎧 Listening: Reading Habits of Teenagers (Interview with Gemma)</h2>
+    <p class="task-instruction">
+        <b>Listen to Terry Tomlin who is doing a research on the reading habits of teenagers. Here’s an interview with Gemma.</b><br>
+        <span style="font-size: 0.9rem; color: #64748b;">Тексту немає — слухай уважно! За потреби зменш швидкість відтворення (0.85x або 0.75x) чи повернися на 5 секунд назад.</span>
+    </p>
+
+    <div style="display: flex; gap: 18px; align-items: center; flex-wrap: wrap; background: #f8fafc; padding: 16px; border-radius: 12px; border: 1px solid #e2e8f0;">
+        
+        <!-- Ілюстрація до аудіювання -->
+        <img src="pictures/listening.png" 
+             alt="Interview with Gemma" 
+             onerror="this.style.display='none'"
+             style="width: 150px; height: 150px; object-fit: cover; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); flex-shrink: 0;">
+
+        <!-- Кастомний аудіоплеєр -->
+        <div style="flex: 1; min-width: 250px;">
+            <audio id="hardListeningAudio" src="sounds/listening.mp3" preload="metadata"></audio>
+
+            <!-- Рядок 1: Кнопки Play/Pause, -5 сек, Шкала часу -->
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+                <button type="button" id="hlPlayBtn" onclick="toggleHardListening()" style="background: #2563eb; color: #fff; border: none; border-radius: 8px; padding: 10px 16px; font-weight: bold; cursor: pointer; min-width: 105px;">
+                    ▶ Слухати
+                </button>
+                <button type="button" onclick="skipHardListening(-5)" title="Повернутися на 5 секунд назад" style="background: #e2e8f0; color: #1e293b; border: none; border-radius: 8px; padding: 10px 12px; font-weight: bold; cursor: pointer;">
+                    ↺ -5с
+                </button>
+                <input type="range" id="hlSeekBar" value="0" min="0" max="100" step="0.1" oninput="seekHardListening(this.value)" style="flex: 1; cursor: pointer;">
+                <span id="hlTimeDisplay" style="font-size: 0.85rem; font-family: monospace; color: #334155; min-width: 82px; text-align: right;">
+                    00:00 / 00:00
+                </span>
+            </div>
+
+            <!-- Рядок 2: Регулювання швидкості та гучності -->
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 10px; border-top: 1px solid #e2e8f0;">
+                
+                <!-- Перемикач швидкості -->
+                <div style="display: flex; align-items: center; gap: 5px; flex-wrap: wrap;">
+                    <span style="font-size: 0.88rem; font-weight: 600; color: #475569;">🐢 Швидкість:</span>
+                    <button type="button" class="hl-speed-btn" onclick="setHardListeningSpeed(0.75, this)" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; font-size: 0.85rem;">0.75x</button>
+                    <button type="button" class="hl-speed-btn" onclick="setHardListeningSpeed(0.85, this)" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; font-size: 0.85rem;">0.85x</button>
+                    <button type="button" class="hl-speed-btn active-speed" onclick="setHardListeningSpeed(1.0, this)" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #2563eb; background: #2563eb; color: #fff; cursor: pointer; font-size: 0.85rem; font-weight: bold;">1x</button>
+                    <button type="button" class="hl-speed-btn" onclick="setHardListeningSpeed(1.15, this)" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; font-size: 0.85rem;">1.15x</button>
+                </div>
+
+                <!-- Повзунок гучності -->
+                <div style="display: flex; align-items: center; gap: 6px;">
+                    <span style="font-size: 0.9rem;">🔊</span>
+                    <input type="range" id="hlVolumeSlider" min="0" max="1" step="0.05" value="1" oninput="setHardListeningVolume(this.value)" title="Гучність" style="width: 90px; cursor: pointer;">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ВПРАВА 3: ПОСЛІДОВНІСТЬ ЗАПИТАНЬ В ІНТЕРВ'Ю (1–8) -->
+<div class="card exercise-block" data-sheet="Вправа 3" id="listeningOrderBlock">
+    <h2>🔢 Exercise 5. Put the interviewer’s questions in the correct order (1–8)</h2>
+    <p class="task-instruction">
+        Прослухай інтерв'ю ще раз і вкажи правильний порядок запитань (від <b>1</b> до <b>8</b>), у якому Террі Томлін ставив їх Джеммі:
+    </p>
+
+    <div id="listeningOrderList" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px;">
+        <!-- Сюди скрипт автоматично вставить перемішані запитання -->
+    </div>
+
+    <div class="exercise-footer">
+        <button type="button" class="check-btn" onclick="checkExercise(this)">Перевірити та надіслати</button>
+        <button type="button" class="check-btn" onclick="renderShuffledListeningQuestions()" style="background: #64748b; margin-left: 8px;">🔄 Перемішати знову</button>
+        <span class="result-badge"></span>
+    </div>
+</div>
+<!-- ВПРАВА 4: TRUE OR FALSE ЗА ІНТЕРВ'Ю З ДЖЕММОЮ (8 випадкових із 14) -->
+<div class="card exercise-block" data-sheet="Вправа 4" id="listeningTfBlock">
+    <h2>✅ Exercise 6. Listen to the interview again and choose True or False</h2>
+    <p class="task-instruction">
+        Прочитай твердження про Джемму та її улюблені книги. Обери <b>True</b> (правда), якщо це відповідає почутому в інтерв'ю, або <b>False</b> (неправда), якщо ні:
+    </p>
+
+    <ol class="question-list" id="listeningTfList">
+        <!-- Сюди скрипт автоматично вставить 8 випадкових тверджень -->
+    </ol>
+
+    <div class="exercise-footer">
+        <button type="button" class="check-btn" onclick="checkExercise(this)">Перевірити та надіслати</button>
+        <button type="button" class="check-btn" onclick="renderRandomListeningTf()" style="background: #64748b; margin-left: 8px;">🔄 Інші 8 тверджень</button>
+        <span class="result-badge"></span>
+    </div>
+</div>
+<!-- ВПРАВА 5: ФІНАЛЬНИЙ ЛЕКСИЧНИЙ ТРЕНАЖЕР (10 випадкових із 20) -->
+<div class="card exercise-block" data-sheet="Вправа 5" id="vocabTrainerBlock">
+    <h2>🎯 Exercise 7. Vocabulary Trainer: Complete the sentences with the new words</h2>
+    <p class="task-instruction">
+        Закріпи нову лексику теми! Обери з випадаючого списку правильне англійське слово або вираз за змістом речення (кожного разу пропонуються 10 нових речень):
+    </p>
+
+    <ol class="question-list" id="vocabTrainerList">
+        <!-- Сюди скрипт автоматично вставить 10 випадкових речень -->
+    </ol>
+
+    <div class="exercise-footer">
+        <button type="button" class="check-btn" onclick="checkExercise(this)">Перевірити та надіслати</button>
+        <button type="button" class="check-btn" onclick="renderRandomVocabTrainer()" style="background: #64748b; margin-left: 8px;">🔄 Нові 10 слів</button>
+        <span class="result-badge"></span>
+    </div>
+</div>
+
+<!-- Єдиний прихований аудіоплеєр для озвучування слів -->
+<audio id="globalAudioPlayer" preload="none"></audio>
+
+        <!-- УСІ НОВІ ВПРАВИ ДОДАВАТИ ТУТ -->
+
+    </div> <!-- Обов'язково закриваємо #mainExercisesWrapper -->
+    </div>
+<!-- ФУТЕР СТОРІНКИ -->
+<footer style="margin-top: 32px; padding: 22px 20px; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: #f8fafc; border-radius: 16px; text-align: center; box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.2);">
+    <div style="font-size: 1.15rem; font-weight: 700; letter-spacing: 0.3px; margin-bottom: 6px; color: #ffffff;">
+        📚  НЕМИРИНЕЦЬКИЙ ЛІЦЕЙ•8 form Unit 5: Do You Need a Book?
+    </div>
+    <p style="margin: 0 0 14px 0; font-size: 0.92rem; color: #94a3b8; line-height: 1.5;">
+        Інтерактивний навчальний комплекс: лексика, читання, граматика та аудіювання.<br>
+        Усі результати перевірених вправ автоматично зберігаються в журналі вчителя.
+    </p>
+    <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; border-top: 1px solid rgba(148, 163, 184, 0.2); padding-top: 14px; font-size: 0.85rem; color: #cbd5e1;">
+        <span>✅ 5 інтерактивних вправ</span>
+        <span>•</span>
+        <span>🔊 Озвучення слів і текстів</span>
+        <span>•</span>
+        <a href="#top" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" style="color: #60a5fa; text-decoration: none; font-weight: 600;">
+            ⬆️ Повернутися на початок сторінки
+        </a>
+    </div>
+</footer>
+
+</div> <!-- Обов'язково закриваємо .container -->
+
+<!-- 5. МОДАЛЬНЕ ВІКНО (Має бути ПІСЛЯ закриття #mainExercisesWrapper та .container) -->
+
+<!-- Модальне вікно переходу на тренажер (при нездачі допуску) -->
+<div id="trainerModal" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.75); z-index: 9999; justify-content: center; align-items: center; padding: 15px;">
+  <div style="background: #ffffff; padding: 28px 24px; border-radius: 16px; max-width: 460px; width: 100%; text-align: center; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);">
+    <div style="font-size: 40px; margin-bottom: 10px;">⚠️</div>
+    <h2 style="margin: 0 0 12px; color: #dc2626; font-size: 22px;">Вхідний тест не складено</h2>
+    <p style="margin: 0 0 22px; color: #334155; font-size: 16px; line-height: 1.5;">
+      Для закріплення базових форм дієслів (<b>to be, to have, to do</b>) необхідно пройти тренажер.
+    </p>
+    
+    <!-- Контейнер для двох кнопок поруч -->
+    <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+      <button type="button" id="retryQualBtn" onclick="closeTrainerModal()" style="flex: 1; min-width: 150px; background: #e2e8f0; color: #1e293b; border: none; padding: 14px 16px; border-radius: 10px; font-weight: bold; font-size: 15px; cursor: pointer;">
+        Випадкова помилка
+      </button>
+      <a href="trainer.html" style="flex: 1; min-width: 170px; display: inline-flex; align-items: center; justify-content: center; background: #2563eb; color: #ffffff; text-decoration: none; padding: 14px 16px; border-radius: 10px; font-weight: bold; font-size: 15px;">
+        Перейти до тренажера →
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+// ВСТАВТЕ СЮДИ ПОСИЛАННЯ НА ВАШ GOOGLE APPS SCRIPT
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbrQb5aqpG-rn6Msetar6ia3_3Aa0vWWvKZ-0Pb5k2wyIWeyIeiJ7fT4KoyHykM58bcg/exec";
+
+// =========================================================================
+// 1. ЗАХИСТ СТОРІНКИ ВІД КОПІЮВАННЯ, ВСТАВКИ ВІДПОВІДЕЙ ТА ПРАВОЇ КНОПКИ МИШІ
+// =========================================================================
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('copy', e => e.preventDefault());
+document.addEventListener('cut', e => e.preventDefault());
+
+// Блокуємо вставку (Ctrl+V) у поля вправ (але дозволяємо у поля пароля та ПІБ)
+document.addEventListener('paste', e => {
+    if (e.target.classList.contains('gap-input')) {
+        e.preventDefault();
+        alert("Вставка скопійованого тексту заборонена. Введи відповідь самостійно.");
+    }
+});
+
+// Забороняємо перетягування тексту мишкою у поля відповідей
+document.addEventListener('drop', e => e.preventDefault());
+// Захищена база учнів (паролі закодовані з ключем, відновити без скрипту неможливо)
+const SECRET_SALT = "school_unit1_key";
+
+function encodePass(str) {
+    const clean = str.trim().toLowerCase();
+    let res = "";
+    for (let i = 0; i < clean.length; i++) {
+        const charCode = clean.charCodeAt(i) ^ SECRET_SALT.charCodeAt(i % SECRET_SALT.length);
+        res += charCode.toString(16).padStart(2, '0');
+    }
+    return res;
+}
+//ШИФРУВАННЯ УЧНІВСЬКИХ ПАРОЛІВ
+const STUDENTS_DB = {
+    "170e1c56": { name: "Бенца Олександр", cls: "6" },
+    "071b5e56": { name: "Веретіна Анастасія", cls: "6" },
+    "17540058": { name: "Джус Аліна", cls: "6" },
+    "47151d5a": { name: "Жигаловський Артем", cls: "6" },
+    "41505b1c": { name: "Литвинюк Данило", cls: "6" },
+    "40501e1d": { name: "Туляр Владислава", cls: "6" },
+    "17085d0b": { name: "Яструбенко Валерія", cls: "6" },
+    "01025d58": { name: "Герасимчук Віктор", cls: "7" },
+    "4b0d5c1f": { name: "Клишната Кіра", cls: "7" },
+    "4117100c": { name: "Кобітчук Дарія", cls: "7" },
+    "410e0b1a": { name: "Римаренко Анна", cls: "7" },
+    "16541015": { name: "Шелепа Анастасія", cls: "7" },
+    "45190601": { name: "Шинкарук Іван", cls: "7" },
+    "44151d1c": { name: "Яструбенко Поліна", cls: "7" },
+    "4507191b": { name: "Безкоровайна Аліна", cls: "8" },
+    "47505e18": { name: "Бенца Іван", cls: "8" },
+    "44101857": { name: "Козак Мирослава", cls: "8" },
+    "07095e1e": { name: "Литвинюк Дмитро", cls: "8" },
+    "055b1b1b": { name: "Перевознюк Яна", cls: "8" },
+    "07570919": { name: "Фаєвич Олександр", cls: "8" },
+    "1b500d5a": { name: "Фурман Софія", cls: "8" },
+    "115a121b": { name: "Блиндюк Вадим", cls: "9" },
+    "441a0c15": { name: "Веретін Богдан", cls: "9" },
+    "00540059": { name: "Дзядевич В’ячеслав", cls: "9" },
+    "44071015": { name: "Каліщук Аліна", cls: "9" },
+    "4b5a1d05": { name: "Кедровський В’ячеслав", cls: "9" },
+    "0657101b": { name: "Ковальчук Владислав", cls: "9" },
+    "09105c58": { name: "Костюк Денис", cls: "9" },
+    "4609090d": { name: "Кулибаба Марія", cls: "9" },
+    "161b5f18": { name: "Мельник Ілля", cls: "9" },
+    "4a115c1b": { name: "Нікулін Максим", cls: "9" },
+    "4b100657": { name: "Перевознюк Денис", cls: "9" },
+    "01175b5a": { name: "Ременюк Василь", cls: "9" },
+    "0057191a": { name: "Римаренко Євгеній", cls: "9" },
+    "0a5b0a5a": { name: "Шелепа Надія", cls: "9" },
+    "180e1a57": { name: "Віцюк Богдан", cls: "11" },
+    "47071a15": { name: "Кобітчук Денис", cls: "11" },
+    "0957511b": { name: "Любчич Ярослав", cls: "11" },
+    "19115056": { name: "Манжура Лілія", cls: "11" },
+    "155a195a": { name: "Прокопчуй Ярослав", cls: "11" },
+    "4110510c": { name: "Ратинський Микола", cls: "11" },
+    "0b095f1c": { name: "Синюк Альона", cls: "11" },
+    "1d070f5d": { name: "Черниченко Владислава", cls: "11" },
+    "45120d1d": { name: "Шамчук Олександр", cls: "11" },
+    "4b020b0e": { name: "Шуляк Арсен", cls: "11" }
+};
+// Допоміжна функція для вас у консолі (F12 -> Console): makeHash("abcd")
+window.makeHash = function(newPassword) {
+    const code = encodePass(newPassword);
+    console.log(`Пароль: "${newPassword}" -> "${code}": { name: "Прізвище Ім'я", cls: "Клас" },`);
+    return code;
+};
+
+const passField = document.getElementById('studentPass');
+const nameField = document.getElementById('studentName');
+const classField = document.getElementById('studentClass');
+const authStatus = document.getElementById('authStatus');
+
+function applyStudentAuth(passCode) {
+    const cleanCode = passCode.trim().toLowerCase();
+    const encoded = encodePass(cleanCode);
+    const record = STUDENTS_DB[encoded] || STUDENTS_DB[cleanCode];
+
+    if (record) {
+        nameField.value = record.name;
+        classField.value = record.cls;
+        nameField.readOnly = true;
+        nameField.style.backgroundColor = "#dcfce7";
+        nameField.style.borderColor = "#16a34a";
+        if (authStatus) {
+            authStatus.textContent = `✅ Вхід підтверджено: ${record.name} (${record.cls} клас)`;
+            authStatus.style.color = "#16a34a";
+        }
+        localStorage.setItem('textbook_student_pass', cleanCode);
+    } else {
+        if (nameField && nameField.readOnly) {
+            nameField.value = "";
+        }
+        if (classField) classField.value = "";
+        if (nameField) {
+            nameField.readOnly = false;
+            nameField.style.backgroundColor = "#ffffff";
+            nameField.style.borderColor = "#cbd5e1";
+        }
+        localStorage.removeItem('textbook_student_pass');
+
+        if (authStatus) {
+            if (cleanCode.length > 0) {
+                authStatus.textContent = "⚠️ Пароль не знайдено. Перевірте символи або введіть ім'я вручну (без пароля).";
+                authStatus.style.color = "#d97706";
+            } else {
+                authStatus.textContent = "Введіть свій пароль для автоматичного заповнення або впишіть прізвище та ім'я вручну.";
+                authStatus.style.color = "#64748b";
+            }
+        }
+    }
+}
+
+if (passField) {
+    passField.addEventListener('input', () => applyStudentAuth(passField.value));
+}
+
+if (nameField) {
+    nameField.addEventListener('input', () => {
+        if (!nameField.readOnly) {
+            localStorage.setItem('textbook_student_name', nameField.value);
+        }
+    });
+}
+
+// Відновлення сесії учня при перезавантаженні сторінки
+(function restoreSession() {
+    const savedPass = localStorage.getItem('textbook_student_pass');
+    if (savedPass && passField) {
+        passField.value = savedPass;
+        applyStudentAuth(savedPass);
+    } else if (nameField && localStorage.getItem('textbook_student_name')) {
+        nameField.value = localStorage.getItem('textbook_student_name');
+    }
+})();
+// =========================================================================
+// 3. ЄДИНИЙ БЛОК ОЗВУЧЕННЯ (MP3 + СИНТЕЗ МОВЛЕННЯ + ДІАЛОГИ)
+// =========================================================================
+let speechTimer = null;
+
+function getAudioPlayer() {
+    let p = document.getElementById('globalAudioPlayer');
+    if (!p) {
+        p = document.createElement('audio');
+        p.id = 'globalAudioPlayer';
+        document.body.appendChild(p);
+    }
+    return p;
+}
+
+function stopAllAudio() {
+    if (speechTimer) {
+        clearTimeout(speechTimer);
+        speechTimer = null;
+    }
+    const player = getAudioPlayer();
+    player.onerror = null;
+    player.pause();
+    player.currentTime = 0;
+
+    // Пауза для плеєра складного аудіювання
+    const hlAudio = document.getElementById('hardListeningAudio');
+    const hlBtn = document.getElementById('hlPlayBtn');
+    if (hlAudio && !hlAudio.paused) {
+        hlAudio.pause();
+        if (hlBtn) hlBtn.textContent = "▶ Продовжити";
+    }
+
+    if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+    }
+    const fullBtn = document.getElementById('fullDialogBtn');
+    if (fullBtn) fullBtn.innerHTML = "🎧 Слухати весь діалог";
+    document.querySelectorAll('.dialogue-line').forEach(el => el.classList.remove('speaking-now'));
+} // <-- Ось ця закриваюча дужка має бути на місці!
+
+
+function playAudio(src, btnElement) {
+    stopAllAudio();
+    const player = getAudioPlayer();
+
+    let fallbackText = "";
+    if (btnElement) {
+        const card = btnElement.closest('.vocab-item');
+        const wordEl = card ? card.querySelector('.vocab-word') : null;
+        fallbackText = btnElement.getAttribute('data-text') || (wordEl ? wordEl.textContent.trim() : "");
+    }
+
+    if (!src) {
+        speakText(fallbackText);
+        return;
+    }
+
+    let fallbackTriggered = false;
+    const triggerFallback = () => {
+        if (!fallbackTriggered) {
+            fallbackTriggered = true;
+            speakText(fallbackText);
+        }
+    };
+
+    player.onerror = triggerFallback;
+    player.src = src;
+    player.play().catch(triggerFallback);
+}
+
+function speakText(text, options = {}) {
+    if (!text) return;
+    text = text.replace(/[\u200B\u2060]/g, '');
+    stopAllAudio();
+    if (!('speechSynthesis' in window)) return;
+
+    speechTimer = setTimeout(() => {
+        const utterance = new SpeechSynthesisUtterance(text.trim());
+        utterance.lang = 'en-US';
+        utterance.rate = options.rate || 0.9;
+        utterance.pitch = options.pitch || 1.0;
+
+        const voices = window.speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().includes('en'));
+        if (voices.length > 0) {
+            let chosenVoice = null;
+            if (options.gender === 'female') {
+                chosenVoice = voices.find(v => /female|zira|hazel|susan|samantha|victoria|aria|jenny|google us english/i.test(v.name));
+            } else if (options.gender === 'male') {
+                chosenVoice = voices.find(v => /male|david|mark|george|daniel|ryan|guy|christopher/i.test(v.name));
+            }
+            utterance.voice = chosenVoice || voices[0];
+        }
+
+        if (options.lineEl) {
+            options.lineEl.classList.add('speaking-now');
+            utterance.onend = () => options.lineEl.classList.remove('speaking-now');
+            utterance.onerror = () => options.lineEl.classList.remove('speaking-now');
+        }
+
+        window.speechSynthesis.speak(utterance);
+    }, 60);
+}
+
+function speakDialogue(btn, gender, pitchVal) {
+    const lineEl = btn.closest('.dialogue-line');
+    const textEl = lineEl ? lineEl.querySelector('.speech-text') : null;
+    const text = textEl ? textEl.textContent.trim() : "";
+    if (!text) return;
+
+    speakText(text, {
+        gender: gender,
+        pitch: pitchVal || 1.0,
+        rate: 0.92,
+        lineEl: lineEl
+    });
+}
+
+function toggleFullDialogue(src, btn) {
+    const player = getAudioPlayer();
+
+    if (!player.paused && player.src.includes(src)) {
+        player.pause();
+        btn.innerHTML = "🎧 Продовжити діалог";
+        return;
+    }
+
+    const isPausedSameTrack = player.paused && player.src.includes(src) && player.currentTime > 0;
+
+    if (!isPausedSameTrack) {
+        stopAllAudio();
+        player.src = src;
+        player.onerror = () => {
+            btn.innerHTML = "🎧 Слухати весь діалог";
+            alert("Файл " + src + " не знайдено. Перевірте папку sounds.");
+        };
+        player.onended = () => {
+            btn.innerHTML = "🎧 Слухати весь діалог";
+        };
+    } else if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        document.querySelectorAll('.dialogue-line').forEach(el => el.classList.remove('speaking-now'));
+    }
+
+    player.play().then(() => {
+        btn.innerHTML = "⏸ Пауза";
+    }).catch((err) => {
+        btn.innerHTML = "🎧 Слухати весь діалог";
+        alert("Помилка запуску аудіо: " + err.message);
+    });
+}
+
+if ('speechSynthesis' in window) {
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+}
+// Універсальне відтворення / пауза будь-якого MP3-треку (для текстів читання тощо)
+function toggleAudioTrack(src, btn) {
+    const player = getAudioPlayer();
+    const defaultLabel = "🎧 Слухати текст";
+
+    if (!player.paused && player.src.includes(src)) {
+        player.pause();
+        btn.innerHTML = "🎧 Продовжити";
+        return;
+    }
+
+    const isPausedSameTrack = player.paused && player.src.includes(src) && player.currentTime > 0;
+
+    if (!isPausedSameTrack) {
+        stopAllAudio();
+        player.src = src;
+        player.onerror = () => {
+            btn.innerHTML = defaultLabel;
+            alert("Файл " + src + " не знайдено. Перевірте папку sounds.");
+        };
+        player.onended = () => {
+            btn.innerHTML = defaultLabel;
+        };
+    } else if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+    }
+
+    player.play().then(() => {
+        btn.innerHTML = "⏸ Пауза";
+    }).catch(() => {
+        btn.innerHTML = defaultLabel;
+    });
+}
+
+// =========================================================================
+// 4. КВАЛІФІКАЦІЙНИЙ ТЕСТ ДОПУСКУ (TO BE / TO HAVE / TO DO) БЕЗ ТАБЛИЦІ
+// =========================================================================
+let qualRetryUsed = false; // Прапорець використання єдиної повторної спроби
+
+function checkQualTest() {
+    const testBlock = document.getElementById('qualTestBlock');
+    if (!testBlock) return;
+    const fields = testBlock.querySelectorAll('.gap-input');
+    const badge = document.getElementById('qualResultBadge');
+    let correctCount = 0;
+
+    fields.forEach(field => {
+        const userVal = field.value.trim().toLowerCase();
+        const validAnswers = field.getAttribute('data-answer').split('|').map(a => a.trim().toLowerCase());
+
+        field.classList.remove('is-correct', 'is-wrong');
+
+        if (userVal !== "" && validAnswers.includes(userVal)) {
+            field.classList.add('is-correct');
+            correctCount++;
+        } else {
+            field.classList.add('is-wrong');
+        }
+    });
+
+    const total = fields.length;
+
+    if (correctCount === total && total > 0) {
+        badge.textContent = `✅ Чудово! Усі ${total} з ${total} правильно. Отже ти маєш шанс отримати з англійської більше ніж 2! 😊`;
+        badge.style.color = '#16a34a';
+        unlockExercises();
+    } else {
+        badge.textContent = `❌ Поки що лише ${correctCount} з ${total}. 😢 Потрібно пройти тренажер.`;
+        badge.style.color = '#dc2626';
+        showTrainerModal(); // Відкриваємо вікно переходу на тренажер
+    }
+} // <-- Ось цих двох закриваючих дужок не вистачало!
+
+// Відкриття модального вікна тренажера зі звуком
+function showTrainerModal() {
+    const modal = document.getElementById('trainerModal');
+    const retryBtn = document.getElementById('retryQualBtn');
+
+    // Якщо спроба вже використана — ховаємо кнопку "Випадкова помилка"
+    if (retryBtn) {
+        retryBtn.style.display = qualRetryUsed ? 'none' : 'inline-block';
+    }
+
+    if (modal) {
+        modal.style.display = 'flex';
+    }
+    const audio = new Audio('sounds/baran.mp3');
+    audio.play().catch(() => {});
+}
+
+// Закриття модального вікна для єдиної повторної спроби
+function closeTrainerModal() {
+    qualRetryUsed = true; // Фіксуємо, що спробу використано
+    const modal = document.getElementById('trainerModal');
+    if (modal) {
+        modal.style.display = 'none';
+    }
+}
+
+// Розблокування основного контейнера вправ
+function unlockExercises() {
+    const wrapper = document.getElementById('mainExercisesWrapper');
+    const banner = document.getElementById('lockBanner');
+    if (wrapper) wrapper.classList.remove('locked-exercises');
+    if (banner) banner.style.display = 'none';
+}
+
+// Якщо учень вже складав тест допуску раніше — відкриваємо вправи одразу. 
+// (Якщо закоментувати наступні 3 рядки — буде складати кваліфікацію кожного разу)
+if (localStorage.getItem('qual_test_passed') === 'true') {
+    unlockExercises();
+}
+
+// =========================================================================
+// 5. ГЕНЕРАТОР ВИПАДКОВИХ 12 РЕЧЕНЬ ІЗ БАЗИ ДЛЯ ТЕСТУ ДОПУСКУ
+// =========================================================================
+const QUAL_SENTENCES_POOL = [
+    // --- TO BE (Present Simple: am / is / are) ---
+    { before: "I", answer: "am", verb: "to be", after: "a pupil now." },
+    { before: "I", answer: "am", verb: "to be", after: "at school today." },
+    { before: "She", answer: "is", verb: "to be", after: "a good doctor." },
+    { before: "He", answer: "is", verb: "to be", after: "my best friend." },
+    { before: "It", answer: "is", verb: "to be", after: "sunny today." },
+    { before: "They", answer: "are", verb: "to be", after: "in the classroom now." },
+    { before: "We", answer: "are", verb: "to be", after: "good pupils." },
+    { before: "You", answer: "are", verb: "to be", after: "very smart." },
+
+    // --- TO BE (Past Simple: was / were) ---
+    { before: "I", answer: "was", verb: "to be", after: "at home yesterday." },
+    { before: "He", answer: "was", verb: "to be", after: "busy last Monday." },
+    { before: "She", answer: "was", verb: "to be", after: "in London last year." },
+    { before: "We", answer: "were", verb: "to be", after: "in Kyiv last week." },
+    { before: "They", answer: "were", verb: "to be", after: "at the cinema yesterday." },
+    { before: "You", answer: "were", verb: "to be", after: "late yesterday." },
+
+    // --- TO HAVE (Present Simple: have / has) ---
+    { before: "I", answer: "have", verb: "to have", after: "a big family." },
+    { before: "We", answer: "have", verb: "to have", after: "five lessons every day." },
+    { before: "They", answer: "have", verb: "to have", after: "a nice house." },
+    { before: "She", answer: "has", verb: "to have", after: "a cute dog." },
+    { before: "He", answer: "has", verb: "to have", after: "a new bike." },
+    { before: "My sister", answer: "has", verb: "to have", after: "green eyes." },
+
+    // --- TO HAVE (Past Simple: had) ---
+    { before: "Tom", answer: "had", verb: "to have", after: "two tests yesterday." },
+    { before: "I", answer: "had", verb: "to have", after: "a good time last summer." },
+    { before: "We", answer: "had", verb: "to have", after: "breakfast at 8 o'clock yesterday." },
+    { before: "They", answer: "had", verb: "to have", after: "a black cat two years ago." },
+
+    // --- TO DO (Present Simple: do / does) ---
+    { before: "They", answer: "do", verb: "to do", after: "morning exercises every day." },
+    { before: "I", answer: "do", verb: "to do", after: "my homework every evening." },
+    { before: "My brother", answer: "does", verb: "to do", after: "his homework after school." },
+    { before: "She", answer: "does", verb: "to do", after: "sport every week." },
+    { before: "He", answer: "does", verb: "to do", after: "sport very often." },
+    { before: "You", answer: "do", verb: "to do", after: "this exercise regularly." },
+
+    // --- TO DO (Past Simple: did) ---
+    { before: "We", answer: "did", verb: "to do", after: "this exercise yesterday." },
+    { before: "You", answer: "did", verb: "to do", after: "a great job last week!" },
+    { before: "I", answer: "did", verb: "to do", after: "that exercise yesterday." },
+    { before: "They", answer: "did", verb: "to do", after: "much work yesterday." },
+    { before: "He", answer: "did", verb: "to do", after: "this exercise long ago." }
+];
+
+(function buildRandomQualTest() {
+    const list = document.querySelector('#qualTestBlock .question-list');
+    if (!list) return;
+
+    const QUESTIONS_COUNT = 12;
+
+    const shuffled = [...QUAL_SENTENCES_POOL];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+
+    const selected = shuffled.slice(0, QUESTIONS_COUNT);
+    list.innerHTML = selected.map(item => `
+        <li>
+            ${item.before} 
+            <input type="text" class="gap-input" data-answer="${item.answer}" size="6"> 
+            <span class="hint-verb">(${item.verb})</span> 
+            ${item.after}
+        </li>
+    `).join('');
+})();
+
+// =========================================================================
+// 6. ПЕРЕВІРКА ОСНОВНИХ ВПРАВ ТА ВІДПРАВКА РЕЗУЛЬТАТІВ У GOOGLE ТАБЛИЦЮ
+// =========================================================================
+function checkExercise(btn) {
+    const studentName = document.getElementById('studentName').value.trim();
+    // Якщо вхід за паролем — підставляється номер класу (напр. "8"), якщо без пароля — слово "клас"
+    const studentClass = document.getElementById('studentClass').value.trim() || "клас";
+
+    if (!studentName) {
+        alert("Будь ласка, введіть свій пароль або Прізвище та Ім'я у верхній частині сторінки!");
+        document.getElementById('studentName').focus();
+        return;
+    }
+
+    const card = btn.closest('.exercise-block');
+    const sheetName = card.getAttribute('data-sheet') || 'Загальна';
+    const fields = card.querySelectorAll('.gap-input, .gap-select');
+    const badge = card.querySelector('.result-badge');
+
+    let correctCount = 0;
+    let studentAnswers = [];
+
+    fields.forEach((field, index) => {
+        const userVal = field.value.trim().replace(/\s+/g, ' ');
+        const userLower = userVal.toLowerCase();
+
+        const validAnswers = field.getAttribute('data-answer')
+            .split('|')
+            .map(ans => ans.trim().toLowerCase());
+
+        field.classList.remove('is-correct', 'is-wrong');
+
+        if (userLower !== "" && validAnswers.includes(userLower)) {
+            field.classList.add('is-correct');
+            correctCount++;
+            studentAnswers.push(`${index + 1}) ${userVal} [+]`);
+        } else {
+            field.classList.add('is-wrong');
+            studentAnswers.push(`${index + 1}) ${userVal || "(пусто)"} [-]`);
+        }
+    });
+
+    const total = fields.length;
+    const percent = Math.round((correctCount / total) * 100);
+
+    badge.textContent = `Результат: ${correctCount} з ${total} (${percent}%)`;
+    badge.style.color = percent >= 70 ? '#16a34a' : '#dc2626';
+
+    btn.disabled = true;
+
+    if (SCRIPT_URL) {
+        badge.textContent += " — надсилання...";
+        const payload = {
+            sheetName: sheetName,
+            name: studentName,
+            studentClass: studentClass,
+            score: `${percent}% (${correctCount}/${total})`,
+            answers: studentAnswers.join(" | ")
+        };
+
+        fetch(SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        }).then(() => {
+            badge.textContent = `Результат: ${correctCount} з ${total} (${percent}%) — Надіслано!`;
+        }).catch(() => {
+            badge.textContent = `Результат: ${correctCount} з ${total} (${percent}%) — Помилка мережі`;
+            btn.disabled = false;
+        });
+    }
+}
+
+/// =========================================================================
+// 7. СЛАЙДЕР НОВОЇ ЛЕКСИКИ (66 слів/виразів + автоозвучка + пошук)
+// =========================================================================
+const VOCAB_SLIDES = [
+    { en: "actually", ua: "насправді, фактично" },
+    { en: "ancestor", ua: "предок" },
+    { en: "atmosphere", ua: "атмосфера" },
+    { en: "attention", ua: "увага" },
+    { en: "attract", ua: "приваблювати, привертати увагу" },
+    { en: "ballad", ua: "балада" },
+    { en: "biography", ua: "біографія" },
+    { en: "blurb", ua: "видавнича анотація (короткий опис на обкладинці книги)" },
+    { en: "bookmark", ua: "закладка (для книги)" },
+    { en: "bouquet", ua: "букет" },
+    { en: "catalogue", ua: "каталог, перелік" },
+    { en: "character", ua: "персонаж, герой (книги, фільму)" },
+    { en: "clue", ua: "підказка, доказ (у детективі)" },
+    { en: "commentary", ua: "коментар, тлумачення" },
+    { en: "complicated", ua: "складний, заплутаний" },
+    { en: "consult", ua: "консультуватися, радитися, звертатися за довідкою" },
+    { en: "contain", ua: "містити в собі, вміщувати" },
+    { en: "contents", ua: "уміст, зміст" },
+    { en: "a table of contents", ua: "зміст (перелік розділів книги)" },
+    { en: "cover", ua: "обкладинка; охоплювати, висвітлювати" },
+    { en: "do", ua: "робити, виконувати" },
+    { en: "to do without smth", ua: "обходитися без чого-небудь" },
+    { en: "electronic", ua: "електронний" },
+    { en: "fable", ua: "байка" },
+    { en: "fantasy", ua: "фентезі" },
+    { en: "favour", ua: "послуга, прихильність, підтримка" },
+    { en: "in favour of smth", ua: "на користь чого-небудь, на підтримку чогось" },
+    { en: "fiction", ua: "художня література, вигадка" },
+    { en: "generalisation", ua: "узагальнення" },
+    { en: "generally", ua: "загалом, зазвичай" },
+    { en: "historic", ua: "історичний (який має важливе історичне значення)" },
+    { en: "historical", ua: "історичний (який стосується історії)" },
+    { en: "intrigue", ua: "інтрига, заінтриговувати" },
+    { en: "invention", ua: "винахід, винайдення" },
+    { en: "investigation", ua: "розслідування, дослідження" },
+    { en: "judge", ua: "судити, оцінювати, робити висновки" },
+    { en: "librarian", ua: "бібліотекар, бібліотекарка" },
+    { en: "library", ua: "бібліотека" },
+    { en: "made-up", ua: "вигаданий" },
+    { en: "majority", ua: "більшість" },
+    { en: "memoir", ua: "мемуари, спогади" },
+    { en: "modern", ua: "сучасний" },
+    { en: "mystery", ua: "таємниця, детектив (жанр)" },
+    { en: "Nazi", ua: "нацистський" },
+    { en: "noble", ua: "благородний, шляхетний" },
+    { en: "non-fiction", ua: "нехудожня, документальна література" },
+    { en: "novel", ua: "роман" },
+    { en: "pace", ua: "темп, швидкість (розвитку подій)" },
+    { en: "per cent", ua: "відсоток" },
+    { en: "percentage", ua: "відсоткове співвідношення, частка, частина" },
+    { en: "poetry", ua: "поезія" },
+    { en: "preference", ua: "перевага, вподобання" },
+    { en: "proportion", ua: "пропорція, кількісне співвідношення" },
+    { en: "publisher", ua: "видавець, видавництво" },
+    { en: "race", ua: "раса; перегони" },
+    { en: "recommendation", ua: "рекомендація, порада" },
+    { en: "remnant", ua: "залишок" },
+    { en: "romance", ua: "любовний роман, романтична історія" },
+    { en: "selfie", ua: "селфі" },
+    { en: "SF (science fiction)", ua: "наукова фантастика" },
+    { en: "teaser", ua: "тизер (короткий рекламний анонс книги або фільму)" },
+    { en: "title", ua: "назва, заголовок" },
+    { en: "trilogy", ua: "трилогія" },
+    { en: "while away", ua: "приємно проводити час, згаювати вільний час" },
+    { en: "within", ua: "у, усередині, у межах" },
+    { en: "young adult", ua: "підлітковий, призначений для молоді (про літературу)" }
+];
+// =========================================================================
+// 7. КЕРУВАННЯ ІНТЕРАКТИВНИМ СЛАЙДЕРОМ НОВОЇ ЛЕКСИКИ (66 КАРТОК) ТА СПИСКОМ
+// =========================================================================
+let currentJobIndex = 0; // Поточний індекс відкритого слова
+
+// Оновлення картки слайдера (текст, переклад, лічильник, картинка та звук)
+function renderJobSlide(autoSpeak = false) {
+    const item = VOCAB_SLIDES[currentJobIndex];
+    const counterEl = document.getElementById('jobCounter');
+    const imgEl = document.getElementById('jobSlideImg');
+    const enEl = document.getElementById('jobTitleEn');
+    const uaEl = document.getElementById('jobTitleUa');
+
+    if (!enEl || !item) return;
+
+    // Оновлюємо лічильник (напр. "1 / 66"), англійське слово та український переклад
+    if (counterEl) counterEl.textContent = `${currentJobIndex + 1} / ${VOCAB_SLIDES.length}`;
+    enEl.textContent = item.en;
+    if (uaEl) uaEl.textContent = item.ua;
+
+    // Підвантажуємо відповідну картинку (1.png ... 66.png), якщо вона є в папці
+    // Якщо картинки лежать в іншій папці (напр. pictures/books/), змініть шлях нижче:
+    if (imgEl) {
+        imgEl.style.display = 'block';
+        imgEl.src = `pictures/jobs/${currentJobIndex + 1}.png`;
+    }
+
+    // Якщо перехід відбувся кнопками "Назад/Вперед" — озвучуємо слово
+    if (autoSpeak) {
+        speakCurrentJob();
+    }
+}
+
+// Перемикання слайдів по колу (step = -1 для "Назад", +1 для "Вперед")
+function changeJobSlide(step) {
+    currentJobIndex = (currentJobIndex + step + VOCAB_SLIDES.length) % VOCAB_SLIDES.length;
+    renderJobSlide(true);
+}
+
+// Озвучення поточного слова на слайді
+function speakCurrentJob() {
+    const text = VOCAB_SLIDES[currentJobIndex].en.replace(/[()]/g, ', ');
+    speakText(text);
+}
+
+// Автоматична генерація згортаного списку всіх слів
+(function buildJobsList() {
+    const grid = document.getElementById('jobsFullGrid');
+    if (!grid) return;
+
+    grid.innerHTML = ''; // Очищаємо перед заповненням
+    VOCAB_SLIDES.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'vocab-row';
+        row.innerHTML = `
+            <span class="vocab-en" onclick="speakText('${item.en.replace(/'/g, "\\'").replace(/[()]/g, ', ')}')">${item.en}</span>
+            <span class="vocab-ua">— ${item.ua}</span>
+        `;
+        grid.appendChild(row);
+    });
+    
+    // Ініціалізуємо перший слайд при завантаженні сторінки
+    renderJobSlide(false);
+})();
+// Пошук слова за англійським написанням та миттєвий перехід на його слайд
+function searchVocabSlide(query) {
+    const cleanQuery = query.trim().toLowerCase();
+    if (!cleanQuery) return;
+
+    // Спочатку шукаємо точний збіг або початок слова, потім — входження будь-де
+    let foundIndex = VOCAB_SLIDES.findIndex(item => item.en.toLowerCase().startsWith(cleanQuery));
+    if (foundIndex === -1) {
+        foundIndex = VOCAB_SLIDES.findIndex(item => item.en.toLowerCase().includes(cleanQuery));
+    }
+
+    if (foundIndex !== -1) {
+        currentJobIndex = foundIndex;
+        renderJobSlide(false); // Оновлюємо слайд без автоозвучки під час друку
+    }
+}
+// =========================================================================
+// БАНК РЕЧЕНЬ ДЛЯ ВПРАВИ ЗА ТЕКСТОМ "OUR FRIENDS AND TEACHERS" (14 речень)
+// =========================================================================
+const READING_SENTENCES_POOL = [
+    {
+        start: "1. By reading books we",
+        answer: "learn many things|learn many things.",
+        hint: "learn m... th..."
+    },
+    {
+        start: "2. There are books which",
+        answer: "help students with their lessons|help students with their lessons.",
+        hint: "help st... with..."
+    },
+    {
+        start: "3. In ancient times books were",
+        answer: "written by hand|written by hand.",
+        hint: "written by h..."
+    },
+    {
+        start: "4. Printing played a very important role in",
+        answer: "the development of culture, science and literature|the development of culture, science and literature.",
+        hint: "the development of c..., s... and l..."
+    },
+    {
+        start: "5. A librarian is always ready to",
+        answer: "help people find a book on any subject|help people find a book on any subject.|help people find a book|help people find a book.",
+        hint: "help people find a b..."
+    },
+    {
+        start: "6. Those who know how to use the catalogue can",
+        answer: "find a book and needn't consult the librarian|find a book and needn't consult the librarian.|find a book|find a book.",
+        hint: "find a b... (and needn't...)"
+    },
+    {
+        start: "7. Thematic selections of books help the visitors",
+        answer: "develop their reading preferences|develop their reading preferences.|to develop their reading preferences|to develop their reading preferences.",
+        hint: "develop their r... p..."
+    },
+    {
+        start: "8. Many libraries have reading rooms and rooms equipped with",
+        answer: "computers|computers.|computers to give the opportunity to work with the Internet|computers to give the opportunity to work with the Internet.",
+        hint: "c... (to work with the Internet)"
+    },
+    {
+        start: "9. Books and friends should be",
+        answer: "few but good|few but good.",
+        hint: "f... but g..."
+    },
+    {
+        start: "10. The book is certainly a friend and",
+        answer: "a teacher|a teacher.",
+        hint: "a t..."
+    },
+    {
+        start: "11. In ancient times several men were needed to",
+        answer: "copy a book|copy a book.|copy a book as the work was slow|copy a book as the work was slow.",
+        hint: "c... a book"
+    },
+    {
+        start: "12. The invention of printing",
+        answer: "changed a lot in history|changed a lot in history.",
+        hint: "changed a l... in h..."
+    },
+    {
+        start: "13. Today, there are many thousands of",
+        answer: "public libraries in Ukraine|public libraries in Ukraine.",
+        hint: "public l... in Ukraine"
+    },
+    {
+        start: "14. In some libraries students learning a foreign language can have practice in",
+        answer: "speaking and listening|speaking and listening.",
+        hint: "sp... and l..."
+    }
+];
+
+function renderRandomReadingExercise() {
+    const list = document.getElementById('readingSentenceList');
+    const block = document.getElementById('readingCompBlock');
+    if (!list || !block) return;
+
+    // Скидаємо кнопку перевірки та статус результату при повторній генерації
+    const checkBtn = block.querySelector('.check-btn');
+    const badge = block.querySelector('.result-badge');
+    if (checkBtn) checkBtn.disabled = false;
+    if (badge) badge.textContent = '';
+
+    // Перемішуємо пул за алгоритмом Фішера–Єйтса та беремо 6 речень
+    const shuffled = [...READING_SENTENCES_POOL];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+
+    const selected = shuffled.slice(0, 6);
+    list.innerHTML = selected.map(item => {
+        // Прибираємо початковий номер з банку, бо тег <ol> сам пронумерує 1..6
+        const cleanStart = item.start.replace(/^\d+\.\s*/, '');
+        return `
+            <li style="margin-bottom: 12px;">
+                <span class="notranslate">${cleanStart}</span> 
+                <input type="text" class="gap-input" data-answer="${item.answer}" placeholder="${item.hint}" style="min-width: 260px; max-width: 100%;" autocomplete="off">
+            </li>
+        `;
+    }).join('');
+}
+
+// Запускаємо генерацію перших 6 речень при завантаженні сторінки
+renderRandomReadingExercise();
+
+// =========================================================================
+// БАНК РЕЧЕНЬ ДЛЯ ВПРАВИ НА RELATIVE CLAUSES (18 речень)
+// =========================================================================
+const RELATIVE_CLAUSES_POOL = [
+    // --- Non-defining (з комами — THAT заборонено) ---
+    {
+        before: "My older brother,",
+        answer: "who",
+        options: ["who", "which", "that", "whose"],
+        after: "works in a city library, recommends me great novels."
+    },
+    {
+        before: "“The Hobbit”,",
+        answer: "which",
+        options: ["which", "that", "who", "where"],
+        after: "was written by J.R.R. Tolkien, is my favourite fantasy book."
+    },
+    {
+        before: "Charles Kingsley,",
+        answer: "who",
+        options: ["who", "that", "which", "where"],
+        after: "lived in the 19th century, called a book a friend and a teacher."
+    },
+    {
+        before: "Kyiv Central Library,",
+        answer: "where",
+        options: ["where", "which", "that", "who"],
+        after: "many conferences take place, has thousands of rare books."
+    },
+    {
+        before: "This historical novel,",
+        answer: "which",
+        options: ["which", "that", "who", "whose"],
+        after: "I bought yesterday, has a very colourful cover."
+    },
+    {
+        before: "Mrs Smith,",
+        answer: "whose",
+        options: ["whose", "who", "which", "that"],
+        after: "son is a famous publisher, often donates books to our school."
+    },
+
+    // --- Defining (без ком — приймається і who/which, і that) ---
+    {
+        before: "A librarian is a person",
+        answer: "who|that",
+        options: ["who", "that", "which", "where"],
+        after: "helps visitors find a book on any subject."
+    },
+    {
+        before: "I prefer books",
+        answer: "which|that",
+        options: ["which", "that", "who", "where"],
+        after: "have a fast pace and an intriguing plot."
+    },
+    {
+        before: "Students",
+        answer: "who|that",
+        options: ["who", "that", "which", "whose"],
+        after: "know how to use the catalogue can find any book quickly."
+    },
+    {
+        before: "The invention",
+        answer: "which|that",
+        options: ["which", "that", "who", "where"],
+        after: "changed the history of books was printing."
+    },
+    {
+        before: "Do you know the author",
+        answer: "who|that",
+        options: ["who", "that", "which", "where"],
+        after: "wrote this detective story?"
+    },
+    {
+        before: "I lost the bookmark",
+        answer: "which|that",
+        options: ["which", "that", "who", "whose"],
+        after: "you gave me last week."
+    },
+
+    // --- Whose / Where (без ком) ---
+    {
+        before: "That is the girl",
+        answer: "whose",
+        options: ["whose", "who", "which", "that"],
+        after: "memoir won the young writers’ competition."
+    },
+    {
+        before: "A reading room is a quiet place",
+        answer: "where",
+        options: ["where", "which", "who", "whose"],
+        after: "students can prepare for their lessons."
+    },
+    {
+        before: "I met a boy",
+        answer: "whose",
+        options: ["whose", "who", "that", "which"],
+        after: "father translates science fiction books into Ukrainian."
+    },
+    {
+        before: "This is the bookshop",
+        answer: "where",
+        options: ["where", "which", "that", "who"],
+        after: "I always buy new fantasy trilogies."
+    },
+    {
+        before: "The reader",
+        answer: "whose",
+        options: ["whose", "who", "which", "that"],
+        after: "library card is lost must ask the librarian for a new one."
+    },
+    {
+        before: "Show me the shelf",
+        answer: "where",
+        options: ["where", "who", "whose", "which"],
+        after: "the biographies and memoirs are kept."
+    }
+];
+
+function renderRandomRelativeExercise() {
+    const list = document.getElementById('relativeClausesList');
+    const block = document.getElementById('relativeClausesBlock');
+    if (!list || !block) return;
+
+    const checkBtn = block.querySelector('.check-btn');
+    const badge = block.querySelector('.result-badge');
+    if (checkBtn) checkBtn.disabled = false;
+    if (badge) badge.textContent = '';
+
+    // Перемішуємо пул за алгоритмом Фішера–Єйтса та обираємо 8 речень
+    const shuffled = [...RELATIVE_CLAUSES_POOL];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+
+    const selected = shuffled.slice(0, 8);
+    list.innerHTML = selected.map(item => {
+        const optionsHtml = item.options
+            .map(opt => `<option value="${opt}">${opt}</option>`)
+            .join('');
+
+        return `
+            <li style="margin-bottom: 12px; line-height: 1.6;">
+                <span class="notranslate">${item.before}</span>
+                <select class="gap-select notranslate" data-answer="${item.answer}" style="margin: 0 4px;">
+                    <option value="">---</option>
+                    ${optionsHtml}
+                </select>
+                <span class="notranslate">${item.after}</span>
+            </li>
+        `;
+    }).join('');
+}
+
+/// Запускаємо генерацію перших 8 речень при завантаженні сторінки
+renderRandomRelativeExercise();
+
+// =========================================================================
+// КЕРУВАННЯ ПЛЕЄРОМ СКЛАДНОГО АУДІЮВАННЯ (ШВИДКІСТЬ + ГУЧНІСТЬ + ПЕРЕМОТКА)
+// =========================================================================
+(function initHardListeningPlayer() {
+    const audio = document.getElementById('hardListeningAudio');
+    const playBtn = document.getElementById('hlPlayBtn');
+    const seekBar = document.getElementById('hlSeekBar');
+    const timeDisplay = document.getElementById('hlTimeDisplay');
+
+    if (!audio) return;
+
+    function formatTime(sec) {
+        if (isNaN(sec)) return "00:00";
+        const m = Math.floor(sec / 60).toString().padStart(2, '0');
+        const s = Math.floor(sec % 60).toString().padStart(2, '0');
+        return `${m}:${s}`;
+    }
+
+    audio.addEventListener('loadedmetadata', () => {
+        seekBar.max = audio.duration;
+        timeDisplay.textContent = `00:00 / ${formatTime(audio.duration)}`;
+    });
+
+    audio.addEventListener('timeupdate', () => {
+        seekBar.value = audio.currentTime;
+        timeDisplay.textContent = `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
+    });
+
+    audio.addEventListener('ended', () => {
+        playBtn.textContent = "▶ Слухати";
+    });
+
+    audio.addEventListener('error', () => {
+        playBtn.textContent = "⚠️ Немає файлу";
+        alert("Аудіофайл не знайдено за шляхом: " + audio.getAttribute('src'));
+    });
+})();
+
+function toggleHardListening() {
+    const audio = document.getElementById('hardListeningAudio');
+    const playBtn = document.getElementById('hlPlayBtn');
+    if (!audio) return;
+
+    if (audio.paused) {
+        stopAllAudio(); // Зупиняємо інші озвучки на сторінці
+        audio.play().then(() => {
+            playBtn.textContent = "⏸ Пауза";
+        }).catch(() => {});
+    } else {
+        audio.pause();
+        playBtn.textContent = "▶ Продовжити";
+    }
+}
+
+function skipHardListening(seconds) {
+    const audio = document.getElementById('hardListeningAudio');
+    if (!audio) return;
+    audio.currentTime = Math.max(0, Math.min(audio.duration || 0, audio.currentTime + seconds));
+}
+
+function seekHardListening(val) {
+    const audio = document.getElementById('hardListeningAudio');
+    if (audio) audio.currentTime = val;
+}
+
+function setHardListeningSpeed(rate, btn) {
+    const audio = document.getElementById('hardListeningAudio');
+    if (audio) audio.playbackRate = rate;
+
+    document.querySelectorAll('.hl-speed-btn').forEach(b => {
+        b.style.background = '#fff';
+        b.style.color = '#1e293b';
+        b.style.borderColor = '#cbd5e1';
+        b.style.fontWeight = 'normal';
+    });
+    if (btn) {
+        btn.style.background = '#2563eb';
+        btn.style.color = '#fff';
+        btn.style.borderColor = '#2563eb';
+        btn.style.fontWeight = 'bold';
+    }
+}
+
+function setHardListeningVolume(val) {
+    const audio = document.getElementById('hardListeningAudio');
+    if (audio) audio.volume = val;
+}
+// =========================================================================
+// ВПРАВА НА ПОСЛІДОВНІСТЬ ЗАПИТАНЬ В ІНТЕРВ'Ю (GEMMA)
+// =========================================================================
+const LISTENING_QUESTIONS_ORDER = [
+    { order: "1", text: "Do you like reading?" },
+    { order: "2", text: "What do you read?" },
+    { order: "3", text: "When do you usually read?" },
+    { order: "4", text: "Do you buy books or do you borrow them from a library?" },
+    { order: "5", text: "Who’s your favourite writer?" },
+    { order: "6", text: "What’s your favourite book?" },
+    { order: "7", text: "What was the last book you read?" },
+    { order: "8", text: "What is it about?" }
+];
+
+function renderShuffledListeningQuestions() {
+    const container = document.getElementById('listeningOrderList');
+    const block = document.getElementById('listeningOrderBlock');
+    if (!container || !block) return;
+
+    const checkBtn = block.querySelector('.check-btn');
+    const badge = block.querySelector('.result-badge');
+    if (checkBtn) checkBtn.disabled = false;
+    if (badge) badge.textContent = '';
+
+    // Перемішуємо запитання за алгоритмом Фішера–Єйтса
+    const shuffled = [...LISTENING_QUESTIONS_ORDER];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+
+    container.innerHTML = shuffled.map(item => `
+        <div style="display: flex; align-items: center; gap: 12px; background: #f8fafc; padding: 10px 14px; border-radius: 10px; border: 1px solid #e2e8f0;">
+            <select class="gap-select notranslate" data-answer="${item.order}" style="width: 65px; font-weight: bold; text-align: center; flex-shrink: 0;">
+                <option value="">№</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+            </select>
+            <span class="speech-text notranslate" style="font-size: 1.02rem; color: #1e293b;">${item.text}</span>
+        </div>
+    `).join('');
+}
+
+// Запускаємо перемішування при завантаженні сторінки
+renderShuffledListeningQuestions();
+// =========================================================================
+// БАНК ТВЕРДЖЕНЬ TRUE / FALSE ДО ІНТЕРВ'Ю З ДЖЕММОЮ (14 тверджень)
+// =========================================================================
+const LISTENING_TF_POOL = [
+    {
+        statement: "Gemma agrees with Terry that young people don’t read much today.",
+        answer: "False"
+    },
+    {
+        statement: "Gemma never watches television or plays computer games.",
+        answer: "False"
+    },
+    {
+        statement: "Reading helps Gemma imagine different places.",
+        answer: "True"
+    },
+    {
+        statement: "Gemma reads magazines and comics, but she likes books best.",
+        answer: "True"
+    },
+    {
+        statement: "Gemma usually reads in the morning before school.",
+        answer: "False"
+    },
+    {
+        statement: "Sunday is Gemma’s special reading day.",
+        answer: "True"
+    },
+    {
+        statement: "Gemma buys all the books she reads and never goes to a library.",
+        answer: "False"
+    },
+    {
+        statement: "Gemma has her own private library of books she likes very much.",
+        answer: "True"
+    },
+    {
+        statement: "Lewis Carroll is one of Gemma’s favourite writers.",
+        answer: "True"
+    },
+    {
+        statement: "Gemma’s favourite book is “Alice in Wonderland”, and she also likes the Harry Potter series.",
+        answer: "True"
+    },
+    {
+        statement: "The last book Gemma read was “Charlie and the Chocolate Factory” by Roald Dahl.",
+        answer: "True"
+    },
+    {
+        statement: "Charlie Bucket comes from a very rich family.",
+        answer: "False"
+    },
+    {
+        statement: "Charlie gets chocolate every day after school.",
+        answer: "False"
+    },
+    {
+        statement: "The owner of the chocolate factory leaves it to Charlie because Charlie behaves well during the visit.",
+        answer: "True"
+    }
+];
+
+function renderRandomListeningTf() {
+    const list = document.getElementById('listeningTfList');
+    const block = document.getElementById('listeningTfBlock');
+    if (!list || !block) return;
+
+    const checkBtn = block.querySelector('.check-btn');
+    const badge = block.querySelector('.result-badge');
+    if (checkBtn) checkBtn.disabled = false;
+    if (badge) badge.textContent = '';
+
+    // Перемішуємо пул за алгоритмом Фішера–Єйтса та беремо 8 тверджень
+    const shuffled = [...LISTENING_TF_POOL];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+
+    const selected = shuffled.slice(0, 8);
+    list.innerHTML = selected.map(item => `
+        <li style="margin-bottom: 12px; line-height: 1.6;">
+            <span class="speech-text notranslate">${item.statement}</span>
+            <select class="gap-select notranslate" data-answer="${item.answer}" style="margin-left: 8px; font-weight: bold;">
+                <option value="">---</option>
+                <option value="True">True</option>
+                <option value="False">False</option>
+            </select>
+        </li>
+    `).join('');
+}
+
+// Запускаємо генерацію перших 8 тверджень при завантаженні сторінки
+renderRandomListeningTf();
+// =========================================================================
+// БАНК РЕЧЕНЬ ДЛЯ ЛЕКСИЧНОГО ТРЕНАЖЕРА UNIT 5 (20 завдань)
+// =========================================================================
+const VOCAB_TRAINER_POOL = [
+    {
+        before: "Before buying a book, I always read the short",
+        answer: "blurb",
+        options: ["blurb", "bookmark", "bouquet", "ancestor"],
+        after: "on the back cover to know what it is about."
+    },
+    {
+        before: "Look at the",
+        answer: "table of contents",
+        options: ["table of contents", "recommendation", "generalisation", "percentage"],
+        after: "at the beginning of the book to see where Chapter 4 starts."
+    },
+    {
+        before: "You can ask the",
+        answer: "librarian",
+        options: ["librarian", "publisher", "character", "ancestor"],
+        after: "to help you find an interesting adventure story."
+    },
+    {
+        before: "The plot of this detective novel is too",
+        answer: "complicated",
+        options: ["complicated", "electronic", "historic", "noble"],
+        after: ", so it is hard to follow all the clues."
+    },
+    {
+        before: "Encyclopaedias, dictionaries, and biographies belong to",
+        answer: "non-fiction",
+        options: ["non-fiction", "fiction", "fantasy", "poetry"],
+        after: "because they give us real facts."
+    },
+    {
+        before: "Stories about dragons, wizards, and magic worlds are called",
+        answer: "fantasy",
+        options: ["fantasy", "memoir", "fable", "ballad"],
+        after: "."
+    },
+    {
+        before: "I put a colourful paper",
+        answer: "bookmark",
+        options: ["bookmark", "cover", "teaser", "title"],
+        after: "between the pages so I won't lose my place."
+    },
+    {
+        before: "Most students in our class voted",
+        answer: "in favour of",
+        options: ["in favour of", "while away", "within", "actually"],
+        after: "opening a book club at school."
+    },
+    {
+        before: "The printing press was a great",
+        answer: "invention",
+        options: ["invention", "investigation", "atmosphere", "attention"],
+        after: "that made books cheaper and available to everyone."
+    },
+    {
+        before: "If you don’t know the meaning of a word, you should",
+        answer: "consult",
+        options: ["consult", "contain", "attract", "judge"],
+        after: "a dictionary."
+    },
+    {
+        before: "Soft music and warm lamps created a cosy",
+        answer: "atmosphere",
+        options: ["atmosphere", "proportion", "pace", "remnant"],
+        after: "in the school reading room."
+    },
+    {
+        before: "I can’t",
+        answer: "do without",
+        options: ["do without", "while away", "attract", "contain"],
+        after: "interesting books during my summer holidays."
+    },
+    {
+        before: "A famous actor wrote a",
+        answer: "memoir",
+        options: ["memoir", "fable", "teaser", "catalogue"],
+        after: "about his childhood and career in cinema."
+    },
+    {
+        before: "You shouldn’t",
+        answer: "judge",
+        options: ["judge", "consult", "contain", "attract"],
+        after: "a book only by its cover."
+    },
+    {
+        before: "On rainy evenings, I like to",
+        answer: "while away",
+        options: ["while away", "do without", "in favour of", "within"],
+        after: "the time by reading comic books."
+    },
+    {
+        before: "The",
+        answer: "majority",
+        options: ["majority", "commentary", "preference", "per cent"],
+        after: "of teenagers in our class enjoy reading mystery stories."
+    },
+    {
+        before: "Bright illustrations on the front",
+        answer: "cover",
+        options: ["cover", "clue", "race", "title"],
+        after: "immediately attract young readers."
+    },
+    {
+        before: "Harry Potter is the main",
+        answer: "character",
+        options: ["character", "publisher", "ancestor", "librarian"],
+        after: "of J.K. Rowling’s famous trilogy and series."
+    },
+    {
+        before: "Check the library",
+        answer: "catalogue",
+        options: ["catalogue", "bouquet", "selfie", "ballad"],
+        after: "to see if this modern novel is available today."
+    },
+    {
+        before: "Don’t believe everything in that story — the events are completely",
+        answer: "made-up",
+        options: ["made-up", "historical", "modern", "electronic"],
+        after: "."
+    }
+];
+
+function renderRandomVocabTrainer() {
+    const list = document.getElementById('vocabTrainerList');
+    const block = document.getElementById('vocabTrainerBlock');
+    if (!list || !block) return;
+
+    const checkBtn = block.querySelector('.check-btn');
+    const badge = block.querySelector('.result-badge');
+    if (checkBtn) checkBtn.disabled = false;
+    if (badge) badge.textContent = '';
+
+    // Перемішуємо пул за алгоритмом Фішера–Єйтса та беремо 10 речень
+    const shuffled = [...VOCAB_TRAINER_POOL];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+
+    const selected = shuffled.slice(0, 10);
+    list.innerHTML = selected.map(item => {
+        // Перемішуємо варіанти відповідей всередині кожного випадаючого списку
+        const opts = [...item.options].sort(() => Math.random() - 0.5);
+        const optionsHtml = opts.map(opt => `<option value="${opt}">${opt}</option>`).join('');
+
+        return `
+            <li style="margin-bottom: 12px; line-height: 1.6;">
+                <span class="notranslate">${item.before}</span>
+                <select class="gap-select notranslate" data-answer="${item.answer}" style="margin: 0 4px; font-weight: 600;">
+                    <option value="">---</option>
+                    ${optionsHtml}
+                </select>
+                <span class="notranslate">${item.after}</span>
+            </li>
+        `;
+    }).join('');
+}
+
+// Запускаємо генерацію перших 10 речень при завантаженні сторінки
+renderRandomVocabTrainer();
+
+// =========================================================================
+// 8. МАКСИМАЛЬНИЙ ЗАХИСТ ВІД ПЕРЕКЛАДУ (ВКЛЮЧНО З FIREFOX TRANSLATIONS)
+// =========================================================================
+(function antiTranslateShield() {
+    // 1. Проставляємо заборону перекладу на всі елементи сторінки
+    document.querySelectorAll('*').forEach(el => {
+        el.setAttribute('translate', 'no');
+        el.classList.add('notranslate');
+    });
+
+    // 2. Вставляємо невидимі розділювачі (Zero-Width Space) в англійський текст завдань,
+    // щоб вбудований перекладач Firefox не міг розпізнати слова і перекласти їх
+    const targetSelectors = '.vocab-en, .speech-text, .question-list li, .match-left, .job-title-en, .quality-chip .vocab-en';
+    
+    document.querySelectorAll(targetSelectors).forEach(container => {
+        const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null, false);
+        const textNodes = [];
+        let node;
+        while ((node = walker.nextNode())) {
+            textNodes.push(node);
+        }
+
+                textNodes.forEach(textNode => {
+            // Розбиваємо англійські слова невидимим з'єднувачем \u2060 (Word Joiner),
+            // який блокує перекладач Firefox, але НЕ дозволяє розривати слово при переносі рядка
+            textNode.nodeValue = textNode.nodeValue.replace(/([a-zA-Z]{2})([a-zA-Z]{2,})/g, '$1\u2060$2');
+        });
+    });
+
+    // 3. Якщо перекладач усе ж спробує змінити атрибут lang на <html> — повертаємо назад
+    const observer = new MutationObserver(() => {
+        if (document.documentElement.getAttribute('translate') !== 'no') {
+            document.documentElement.setAttribute('translate', 'no');
+        }
+    });
+    observer.observe(document.documentElement, { attributes: true });
+})();
+
+</script>
+</body>
+</html>
+
