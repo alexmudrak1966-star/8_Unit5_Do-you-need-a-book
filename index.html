@@ -64,7 +64,6 @@
         .student-header {
             background: rgba(255, 255, 255, 0.90);
             backdrop-filter: blur(4px);
-            background: var(--card-bg);
             padding: 20px;
             border-radius: 12px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.06);
@@ -94,7 +93,6 @@
         .card {
               background: rgba(255, 255, 255, 0.90);
              backdrop-filter: blur(4px);
-            background: var(--card-bg);
             padding: 20px;
             border-radius: 12px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.06);
@@ -1828,7 +1826,17 @@ input.sentence-input {
 
 // УВАГА! тут має стояти ТОЧНА адреса (наприклад, 'teacher2026.github.io')
 if (window.location.hostname !== 'alexmudrak1966-star.github.io') {
-    document.body.innerHTML = '<div style="text-align:center; margin-top:50px; font-family:sans-serif;"><h2>Доступ заборонено</h2><p>Сторінка працює лише за офіційним онлайн-посиланням учителя.</p></div>';
+    document.body.innerHTML = `
+        <div style="min-height: 90vh; display: flex; align-items: center; justify-content: center; padding: 15px; font-family: 'Segoe UI', Arial, sans-serif;">
+            <div style="background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(6px); padding: 30px 24px; border-radius: 16px; max-width: 460px; width: 100%; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.35); border-top: 6px solid #dc2626;">
+                <div style="font-size: 44px; margin-bottom: 10px;">⛔</div>
+                <h2 style="margin: 0 0 12px; color: #dc2626; font-size: clamp(1.4rem, 5vw, 1.8rem);">Доступ заборонено</h2>
+                <p style="margin: 0; color: #1e293b; font-size: clamp(1rem, 3.8vw, 1.15rem); line-height: 1.5; font-weight: 500;">
+                    Сторінка працює лише за офіційним онлайн-посиланням учителя.
+                </p>
+            </div>
+        </div>
+    `;
     throw new Error('Запуск дозволено лише з офіційного домену');
 }
 
@@ -2307,7 +2315,7 @@ const QUAL_SENTENCES_POOL = [
     { before: "He", answer: "did", verb: "to do", after: "this exercise long ago." }
 ];
 
-(function buildRandomQualTest() {
+function buildRandomQualTest() {
     const list = document.querySelector('#qualTestBlock .question-list');
     if (!list) return;
 
@@ -2328,8 +2336,13 @@ const QUAL_SENTENCES_POOL = [
             ${item.after}
         </li>
     `).join('');
-})();
+}
 
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', buildRandomQualTest);
+} else {
+    buildRandomQualTest();
+}
 // =========================================================================
 // 6. ПЕРЕВІРКА ОСНОВНИХ ВПРАВ ТА ВІДПРАВКА РЕЗУЛЬТАТІВ У GOOGLE ТАБЛИЦЮ
 // =========================================================================
@@ -2539,7 +2552,7 @@ function speakCurrentJob() {
     const grid = document.getElementById('jobsFullGrid');
     if (!grid) return;
 
-    grid.innerHTML = ''; // Очищаємо перед заповненням
+    grid.innerHTML = '';
     VOCAB_SLIDES.forEach(item => {
         const row = document.createElement('div');
         row.className = 'vocab-row';
@@ -2549,10 +2562,14 @@ function speakCurrentJob() {
         `;
         grid.appendChild(row);
     });
-    
-    // Ініціалізуємо перший слайд при завантаженні сторінки
-    renderJobSlide(false);
 })();
+
+// Примусово показуємо перший слайд при відкритті сторінки (незалежно від списку вище)
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => renderJobSlide(false));
+} else {
+    renderJobSlide(false);
+}
 // Пошук слова за англійським написанням та миттєвий перехід на його слайд
 function searchVocabSlide(query) {
     const cleanQuery = query.trim().toLowerCase();
