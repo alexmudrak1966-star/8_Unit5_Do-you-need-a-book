@@ -1822,8 +1822,20 @@ input.sentence-input {
 </div>
 
 <script>
+    // =========================================================================
+// 0. ПЕРЕВІРКА ДОМЕНУ ТА ФІКСАЦІЯ ЧАСУ ВІДКРИТТЯ СТОРІНКИ
+// =========================================================================
+
+// УВАГА! Замініть 'ваш-логін.github.io' на вашу точну адресу (наприклад, 'teacher2026.github.io')
+if (window.location.hostname !== 'alexmudrak1966-star.github.io') {
+    document.body.innerHTML = '<div style="text-align:center; margin-top:50px; font-family:sans-serif;"><h2>Доступ заборонено</h2><p>Сторінка працює лише за офіційним онлайн-посиланням учителя.</p></div>';
+    throw new Error('Запуск дозволено лише з офіційного домену');
+}
+
+// Запам'ятовуємо точний час завантаження сторінки для підрахунку тривалості виконання вправи
+const pageOpenTime = Date.now();
 // ВСТАВТЕ СЮДИ ПОСИЛАННЯ НА ВАШ GOOGLE APPS SCRIPT
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbrQb5aqpG-rn6Msetar6ia3_3Aa0vWWvKZ-0Pb5k2wyIWeyIeiJ7fT4KoyHykM58bcg/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzwQvTcKF4emaokqnHkOEuz8qbglmEjd16cpqV40kcVHBgZhJBGYN0pLjPkowBku3r5Iw/exec";
 
 // =========================================================================
 // 1. ЗАХИСТ СТОРІНКИ ВІД КОПІЮВАННЯ, ВСТАВКИ ВІДПОВІДЕЙ ТА ПРАВОЇ КНОПКИ МИШІ
@@ -2015,9 +2027,8 @@ function stopAllAudio() {
     const fullBtn = document.getElementById('fullDialogBtn');
     if (fullBtn) fullBtn.innerHTML = "🎧 Слухати весь діалог";
     document.querySelectorAll('.dialogue-line').forEach(el => el.classList.remove('speaking-now'));
-} // <-- Ось ця закриваюча дужка має бути на місці!
-
-
+} 
+// Відтворення MP3-файлу групи слів (із автоматичним переходом на синтез, якщо файлу немає)
 function playAudio(src, btnElement) {
     stopAllAudio();
     const player = getAudioPlayer();
@@ -2046,7 +2057,7 @@ function playAudio(src, btnElement) {
     player.src = src;
     player.play().catch(triggerFallback);
 }
-
+// Озвучення тексту вбудованим синтезатором мовлення браузера
 function speakText(text, options = {}) {
     if (!text) return;
     text = text.replace(/[\u200B\u2060]/g, '');
@@ -2369,16 +2380,27 @@ function checkExercise(btn) {
 
     btn.disabled = true;
 
-    if (SCRIPT_URL) {
+       if (SCRIPT_URL) {
         badge.textContent += " — надсилання...";
+
+        // 1. Рахуємо час від відкриття сторінки до натискання "Перевірити"
+        const totalSeconds = Math.floor((Date.now() - pageOpenTime) / 1000);
+        const minutes = Math.floor(totalSeconds / 60);
+        const seconds = totalSeconds % 60;
+        const durationText = `${minutes} хв ${seconds} сек`;
+
+        // 2. Формуємо дані для Google Таблиці (включно з прихованим маркуванням)
         const payload = {
             sheetName: sheetName,
             name: studentName,
             studentClass: studentClass,
             score: `${percent}% (${correctCount}/${total})`,
-            answers: studentAnswers.join(" | ")
+            answers: studentAnswers.join(" | "),
+            duration: durationText,                                    // Колонка 6: Час на вправу
+            source: window.location.hostname || "Локальний файл"       // Колонка 7: Джерело запуску
         };
 
+        // 3. Відправка даних у Google Apps Script
         fetch(SCRIPT_URL, {
             method: 'POST',
             mode: 'no-cors',
@@ -2391,8 +2413,8 @@ function checkExercise(btn) {
             btn.disabled = false;
         });
     }
-}
 
+}
 /// =========================================================================
 // 7. СЛАЙДЕР НОВОЇ ЛЕКСИКИ (66 слів/виразів + автоозвучка + пошук)
 // =========================================================================
@@ -2471,6 +2493,10 @@ let currentJobIndex = 0; // Поточний індекс відкритого �
 
 // Оновлення картки слайдера (текст, переклад, лічильник, картинка та звук)
 function renderJobSlide(autoSpeak = false) {
+    if (typeof currentJobIndex === 'undefined' || currentJobIndex < 0) {
+        currentJobIndex = 0;
+    }
+    const item = VOCAB_SLIDES[currentJobIndex];
     const item = VOCAB_SLIDES[currentJobIndex];
     const counterEl = document.getElementById('jobCounter');
     const imgEl = document.getElementById('jobSlideImg');
@@ -3248,6 +3274,19 @@ renderRandomVocabTrainer();
 })();
 
 </script>
+<!-- Модальне вікно переходу на тренажер -->
+<div id="trainerModal" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.75); z-index: 9999; justify-content: center; align-items: center; padding: 15px;">
+  <div style="background: #ffffff; padding: 28px 24px; border-radius: 16px; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);">
+    <div style="font-size: 40px; margin-bottom: 10px;">⚠️</div>
+    <h2 style="margin: 0 0 12px; color: #dc2626; font-size: 22px;">Вхідний тест не складено</h2>
+    <p style="margin: 0 0 20px; color: #334155; font-size: 16px; line-height: 1.5;">
+      Для закріплення базових форм дієслів (<b>to be, to have, to do</b>) необхідно пройти тренажер.
+    </p>
+    <a href="trainer.html" style="display: block; background: #2563eb; color: #ffffff; text-decoration: none; padding: 14px 20px; border-radius: 10px; font-weight: bold; font-size: 16px;">
+      Перейти до тренажера →
+    </a>
+  </div>
+</div>
 </body>
 </html>
 
