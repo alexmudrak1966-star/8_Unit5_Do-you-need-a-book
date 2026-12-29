@@ -316,11 +316,25 @@ input, select, textarea {
 .locked-exercises {
     position: relative;
     opacity: 0.45;
-    pointer-events: none;
+    pointer-events: none !important;
+    touch-action: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
     user-select: none;
-    filter: grayscale(40%);
+    filter: grayscale(40%) blur(1.5px);
     transition: all 0.4s ease;
 }
+
+/* Додатковий невидимий щит поверх усіх вправ */
+.locked-exercises::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    cursor: not-allowed;
+}
+
 
 .lock-banner {
     background: #fef3c7;
@@ -3246,7 +3260,12 @@ renderRandomVocabTrainer();
     });
     observer.observe(document.documentElement, { attributes: true });
 })();
-
+// Примусова ініціалізація першого слайда після завантаження сторінки
+window.addEventListener('DOMContentLoaded', () => {
+    if (typeof showSlide === 'function') {
+        showSlide(0);
+    }
+});
 </script>
 </body>
 </html>
