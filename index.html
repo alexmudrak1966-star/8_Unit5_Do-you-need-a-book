@@ -1826,7 +1826,7 @@ input.sentence-input {
 // 0. ПЕРЕВІРКА ДОМЕНУ ТА ФІКСАЦІЯ ЧАСУ ВІДКРИТТЯ СТОРІНКИ
 // =========================================================================
 
-// УВАГА! Замініть 'ваш-логін.github.io' на вашу точну адресу (наприклад, 'teacher2026.github.io')
+// УВАГА! тут має стояти ТОЧНА адреса (наприклад, 'teacher2026.github.io')
 if (window.location.hostname !== 'alexmudrak1966-star.github.io') {
     document.body.innerHTML = '<div style="text-align:center; margin-top:50px; font-family:sans-serif;"><h2>Доступ заборонено</h2><p>Сторінка працює лише за офіційним онлайн-посиланням учителя.</p></div>';
     throw new Error('Запуск дозволено лише з офіційного домену');
@@ -2496,7 +2496,6 @@ function renderJobSlide(autoSpeak = false) {
     if (typeof currentJobIndex === 'undefined' || currentJobIndex < 0) {
         currentJobIndex = 0;
     }
-    const item = VOCAB_SLIDES[currentJobIndex];
     const item = VOCAB_SLIDES[currentJobIndex];
     const counterEl = document.getElementById('jobCounter');
     const imgEl = document.getElementById('jobSlideImg');
